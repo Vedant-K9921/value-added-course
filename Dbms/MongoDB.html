@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MongoDB Exam – Quick Revision Notes &amp; Syntax Cheat Sheet</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --muted: #57606a;
+      --border: #d0d7de;
+      --accent: #00684a;       /* MongoDB Forest Green */
+      --accent-soft: #e6f4ee;
+      --code-bg: #1e293b;
+      --code-text: #e2e8f0;
+      --inline-code-bg: #eff1f3;
+      --trap-bg: #fff8e6;
+      --trap-border: #d97706;
+      --tip-bg: #eef6ff;
+      --tip-border: #2563eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2rem;
+      color: var(--accent);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .toc {
+      background: var(--accent-soft);
+      border: 1px solid #b7e1d0;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .toc strong {
+      display: block;
+      margin-bottom: 0.4rem;
+      color: var(--accent);
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .toc-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .toc-links a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      margin-bottom: 2.25rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: var(--accent);
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin: 1.25rem 0 0.5rem;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0.5rem 0 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #fafbfc;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background-color: var(--inline-code-bg);
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    pre {
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 0.6rem 0 1.1rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .trap-box {
+      background: var(--trap-bg);
+      border-left: 4px solid var(--trap-border);
+      border-radius: 0 6px 6px 0;
+      padding: 0.85rem 1.1rem;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .trap-box strong {
+      color: #92400e;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .trap-box ul {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    .tip-box {
+      background: var(--tip-bg);
+      border-left: 4px solid var(--tip-border);
+      border-radius: 0 6px 6px 0;
+      padding: 0.85rem 1.1rem;
+      margin-top: 1rem;
+      color: #1e3a8a;
+    }
+
+    ol.strategy-list {
+      padding-left: 1.4rem;
+    }
+
+    ol.strategy-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .container {
+        border: none;
+        box-shadow: none;
+        padding: 1rem;
+        max-width: 100%;
+      }
+      .toc {
+        display: none;
+      }
+      pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      section {
+        page-break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 1.25rem;
+      }
+      h1 {
+        font-size: 1.55rem;
+      }
+    }
+
+    /* Dark mode overrides */
+/* Replace your existing body.dark block with this */
+body.dark {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --text: #f8fafc;          /* Crisper white body text */
+  --muted: #cbd5e1;         /* Brighter subtitle text */
+  --border: #334155;
+  --accent: #34d399;        /* Brighter green for MongoDB (headings/links) */
+  --accent-dark: #60a5fa;   /* Brighter blue/teal for Neo4j & SQL headings */
+  --accent-soft: #162032;
+  --code-bg: #0b1120;
+  --inline-code-bg: #334155;
+  --trap-bg: #2e2412;
+  --trap-border: #fbbf24;
+  --tip-bg: #172554;
+  --tip-border: #60a5fa;
+  --danger-bg: #2f1414;
+  --danger-border: #f87171;
+  --danger-text: #fca5a5;
+}
+
+body.dark .toc {
+  border-color: #334155;
+}
+
+body.dark .trap-box strong {
+  color: #fcd34d;           /* Readable yellow for Exam Traps heading */
+}
+
+body.dark .tip-box {
+  color: #bfdbfe;           /* Readable light blue for Tip box */
+}
+
+
+body.dark tr:nth-child(even) td {
+  background-color: #162032;
+}
+
+/* Toggle button */
+#theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+}
+
+@media print {
+  #theme-toggle { display: none; }
+}
+
+  </style>
+</head>
+<body>
+  <button id="theme-toggle" type="button">🌙 Dark</button>
+
+  <div class="container">
+    <header>
+      <h1>MongoDB Exam – Quick Revision Notes &amp; Syntax Cheat Sheet</h1>
+      <p class="subtitle">Covers all <strong>6 core categories</strong> + the <strong>bonus <code>$regex</code> topic</strong>, complete with definitions, clean syntax, examples, and common exam traps.</p>
+    </header>
+
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Quick Jump</strong>
+      <div class="toc-links">
+        <a href="#s1">1. Intro &amp; Shell</a>
+        <a href="#s2">2. BSON Types</a>
+        <a href="#s3">3. Create &amp; Read</a>
+        <a href="#s4">4. Update &amp; Delete</a>
+        <a href="#s5">5. Arrays</a>
+        <a href="#s6">6. Embedded Docs</a>
+        <a href="#s7">7. Regex</a>
+        <a href="#s8">8. Operator Reference</a>
+        <a href="#s9">9. Syntax Patterns</a>
+        <a href="#s10">10. Final Strategy</a>
+      </div>
+    </nav>
+
+    <!-- 1. Introduction & MongoDB Shell -->
+    <section id="s1">
+      <h2>1. Introduction &amp; MongoDB Shell</h2>
+
+      <h3>Basic Concepts</h3>
+      <table>
+        <thead>
+          <tr><th>Term</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Database</strong></td><td>Container for collections</td></tr>
+          <tr><td><strong>Collection</strong></td><td>Container for documents</td></tr>
+          <tr><td><strong>Document</strong></td><td>Single record</td></tr>
+          <tr><td><strong>Field</strong></td><td>Key-value pair</td></tr>
+          <tr><td><strong>BSON</strong></td><td>Binary JSON format used by MongoDB</td></tr>
+          <tr><td><strong>mongosh</strong></td><td>MongoDB command-line shell</td></tr>
+          <tr><td><strong>Compass</strong></td><td>MongoDB graphical user interface (GUI)</td></tr>
+        </tbody>
+      </table>
+
+      <p><strong>Example Document:</strong></p>
+      <pre><code>{
+  name: "Rahul",
+  age: 25,
+  city: "Mumbai"
+}</code></pre>
+
+      <h3>Important Shell Commands</h3>
+      <table>
+        <thead>
+          <tr><th>Command</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>show dbs</code></td><td>Display databases</td></tr>
+          <tr><td><code>use college</code></td><td>Switch to or create database context</td></tr>
+          <tr><td><code>db</code></td><td>Display current database</td></tr>
+          <tr><td><code>show collections</code></td><td>Display collections</td></tr>
+          <tr><td><code>db.createCollection("students")</code></td><td>Create a collection</td></tr>
+          <tr><td><code>db.students.drop()</code></td><td>Delete a collection</td></tr>
+          <tr><td><code>db.dropDatabase()</code></td><td>Delete the current database</td></tr>
+        </tbody>
+      </table>
+
+      <div class="trap-box">
+        <strong>Exam Traps</strong>
+        <ul>
+          <li><code>use databaseName</code> does not necessarily create a database immediately.</li>
+          <li>MongoDB creates a database when data is first stored or a collection is explicitly created.</li>
+          <li>MongoDB stores records as BSON documents, not relational rows.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. BSON Data Types -->
+    <section id="s2">
+      <h2>2. BSON Data Types</h2>
+      <p>BSON supports more data types than standard JSON.</p>
+
+      <table>
+        <thead>
+          <tr><th>BSON Type</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>String</strong></td><td><code>"Rahul"</code></td></tr>
+          <tr><td><strong>Int32</strong></td><td><code>NumberInt(25)</code></td></tr>
+          <tr><td><strong>Int64</strong></td><td><code>NumberLong("9000000000")</code></td></tr>
+          <tr><td><strong>Double</strong></td><td><code>25.5</code></td></tr>
+          <tr><td><strong>Decimal128</strong></td><td><code>NumberDecimal("99.99")</code></td></tr>
+          <tr><td><strong>Boolean</strong></td><td><code>true</code></td></tr>
+          <tr><td><strong>Null</strong></td><td><code>null</code></td></tr>
+          <tr><td><strong>Array</strong></td><td><code>[10, 20, 30]</code></td></tr>
+          <tr><td><strong>Object</strong></td><td><code>{ city: "Pune" }</code></td></tr>
+          <tr><td><strong>Date</strong></td><td><code>new Date()</code></td></tr>
+          <tr><td><strong>ObjectId</strong></td><td><code>ObjectId()</code></td></tr>
+        </tbody>
+      </table>
+
+      <p><strong>Insert Example with Multiple Types:</strong></p>
+      <pre><code>db.students.insertOne({
+  name: "Rahul",
+  age: NumberInt(25),
+  salary: NumberDecimal("45000.50"),
+  active: true,
+  address: { city: "Pune" },
+  skills: ["Java", "MongoDB"],
+  joiningDate: new Date()
+})</code></pre>
+
+      <p><strong>Check BSON Type (<code>$type</code>):</strong></p>
+      <pre><code>db.students.find({ age: { $type: "int" } })
+
+// Other examples:
+{ salary: { $type: "decimal" } }
+{ active: { $type: "bool" } }
+{ skills: { $type: "array" } }</code></pre>
+
+      <div class="trap-box">
+        <strong>Exam Traps</strong>
+        <ul>
+          <li><code>null</code> and missing fields are different.</li>
+          <li><code>NumberInt()</code> creates a 32-bit integer.</li>
+          <li><code>NumberLong()</code> creates a 64-bit integer.</li>
+          <li><code>NumberDecimal()</code> creates a <code>Decimal128</code>.</li>
+          <li><code>ObjectId()</code> generates a unique identifier.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. CRUD – Create & Read -->
+    <section id="s3">
+      <h2>3. CRUD – Create &amp; Read</h2>
+
+      <h3>A. Create</h3>
+      <p><strong><code>insertOne()</code></strong> – Inserts one document:</p>
+      <pre><code>db.students.insertOne({
+  name: "Rahul",
+  age: 25
+})</code></pre>
+
+      <p><strong><code>insertMany()</code></strong> – Inserts multiple documents:</p>
+      <pre><code>db.students.insertMany([
+  { name: "Amit", age: 22 },
+  { name: "Priya", age: 24 }
+])</code></pre>
+
+      <p><strong>Ordered vs. Unordered Inserts:</strong></p>
+      <pre><code>db.students.insertMany(
+  [
+    { _id: 1, name: "A" },
+    { _id: 1, name: "B" },
+    { _id: 2, name: "C" }
+  ],
+  { ordered: false }
+)</code></pre>
+
+      <table>
+        <thead>
+          <tr><th>Mode</th><th>Behavior</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ordered: true</code></td><td>Stops after an insertion error (default)</td></tr>
+          <tr><td><code>ordered: false</code></td><td>Continues attempting remaining inserts</td></tr>
+        </tbody>
+      </table>
+
+      <h3>B. Read</h3>
+      <pre><code>db.students.find()                     // Find all
+db.students.find({ age: 25 })          // Find with condition
+db.students.findOne({ name: "Rahul" }) // Find one</code></pre>
+
+      <p><strong>Comparison Operators:</strong></p>
+      <table>
+        <thead>
+          <tr><th>Operator</th><th>Meaning</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>$eq</code></td><td>Equal</td><td><code>{ age: { $eq: 25 } }</code></td></tr>
+          <tr><td><code>$ne</code></td><td>Not equal</td><td><code>{ age: { $ne: 25 } }</code></td></tr>
+          <tr><td><code>$gt</code></td><td>Greater than</td><td><code>{ age: { $gt: 25 } }</code></td></tr>
+          <tr><td><code>$gte</code></td><td>Greater or equal</td><td><code>{ age: { $gte: 25 } }</code></td></tr>
+          <tr><td><code>$lt</code></td><td>Less than</td><td><code>{ age: { $lt: 25 } }</code></td></tr>
+          <tr><td><code>$lte</code></td><td>Less or equal</td><td><code>{ age: { $lte: 25 } }</code></td></tr>
+          <tr><td><code>$in</code></td><td>Matches any listed value</td><td><code>{ age: { $in: [20, 25] } }</code></td></tr>
+          <tr><td><code>$nin</code></td><td>Matches none of listed values</td><td><code>{ age: { $nin: [20, 25] } }</code></td></tr>
+        </tbody>
+      </table>
+
+      <pre><code>// Range query example
+db.students.find({ age: { $gte: 20, $lte: 30 } })</code></pre>
+
+      <p><strong>Logical Operators:</strong></p>
+      <pre><code>// Explicit AND
+db.students.find({
+  $and: [
+    { age: { $gt: 20 } },
+    { city: "Pune" }
+  ]
+})
+
+// Implicit AND
+db.students.find({
+  age: { $gt: 20 },
+  city: "Pune"
+})
+
+// OR
+db.students.find({
+  $or: [
+    { city: "Pune" },
+    { city: "Mumbai" }
+  ]
+})</code></pre>
+
+      <p><strong>Projection (<code>1</code> = Include, <code>0</code> = Exclude):</strong></p>
+      <pre><code>db.students.find(
+  { age: 25 },
+  { name: 1, age: 1, _id: 0 }
+)</code></pre>
+
+      <p><strong>Sorting (<code>1</code> = Ascending, <code>-1</code> = Descending):</strong></p>
+      <pre><code>db.students.find().sort({ age: 1 })
+db.students.find().sort({ age: -1 })</code></pre>
+
+      <p><strong>Limit &amp; Skip:</strong></p>
+      <pre><code>db.students.find().limit(5)
+db.students.find().skip(5)
+db.students.find().skip(5).limit(10)</code></pre>
+
+      <p><strong>Count Documents:</strong></p>
+      <pre><code>db.students.countDocuments()
+db.students.countDocuments({ age: 25 })</code></pre>
+
+      <div class="trap-box">
+        <strong>Exam Traps</strong>
+        <ul>
+          <li><code>find()</code> returns a cursor; <code>findOne()</code> returns one document or <code>null</code>.</li>
+          <li>Projection cannot generally mix inclusion and exclusion, except for <code>_id</code>.</li>
+          <li><code>$in</code> means at least one listed value matches.</li>
+          <li><code>$nin</code> also matches documents where the field is missing.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. CRUD – Update & Delete -->
+    <section id="s4">
+      <h2>4. CRUD – Update &amp; Delete</h2>
+
+      <h3>A. Update</h3>
+      <p><strong><code>updateOne()</code></strong> – Updates the first matching document:</p>
+      <pre><code>db.students.updateOne(
+  { name: "Rahul" },
+  { $set: { age: 26 } }
+)</code></pre>
+
+      <p><strong><code>updateMany()</code></strong> – Updates all matching documents:</p>
+      <pre><code>db.students.updateMany(
+  { city: "Pune" },
+  { $set: { status: "Active" } }
+)</code></pre>
+
+      <p><strong><code>replaceOne()</code></strong> – Replaces the entire document except its <code>_id</code> (preserved if not explicitly supplied):</p>
+      <pre><code>db.students.replaceOne(
+  { name: "Rahul" },
+  {
+    name: "Rahul",
+    age: 27,
+    city: "Pune"
+  }
+)</code></pre>
+
+      <p><strong>Important Update Operators:</strong></p>
+      <table>
+        <thead>
+          <tr><th>Operator</th><th>Purpose</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>$set</code></td><td>Set or create field</td><td><code>{ $set: { age: 25 } }</code></td></tr>
+          <tr><td><code>$unset</code></td><td>Remove field</td><td><code>{ $unset: { age: "" } }</code></td></tr>
+          <tr><td><code>$inc</code></td><td>Increment / decrement</td><td><code>{ $inc: { age: 1 } }</code></td></tr>
+          <tr><td><code>$rename</code></td><td>Rename field</td><td><code>{ $rename: { name: "fullName" } }</code></td></tr>
+        </tbody>
+      </table>
+
+      <pre><code>db.students.updateOne({ name: "Rahul" }, { $inc: { age: 1 } })
+db.students.updateOne({ name: "Rahul" }, { $unset: { city: "" } })</code></pre>
+
+      <p><strong>Upsert</strong> – Creates a document if no matching document exists:</p>
+      <pre><code>db.students.updateOne(
+  { name: "VK" },
+  { $set: { age: 25 } },
+  { upsert: true }
+)</code></pre>
+
+      <h3>B. Delete</h3>
+      <pre><code>db.students.deleteOne({ name: "Rahul" })     // Deletes one matching document
+db.students.deleteMany({ age: { $lt: 18 } }) // Deletes all matching documents</code></pre>
+
+      <div class="trap-box">
+        <strong>Exam Traps</strong>
+        <ul>
+          <li><code>updateOne()</code> updates only one matching document.</li>
+          <li><code>updateMany()</code> updates all matching documents.</li>
+          <li><code>replaceOne()</code> replaces the entire document.</li>
+          <li><code>$inc: { age: -1 }</code> decreases the value.</li>
+          <li><code>upsert: true</code> inserts when no match exists.</li>
+          <li><code>deleteMany({})</code> deletes every document in the collection.</li>
+          <li><code>drop()</code> deletes the collection itself, not just its documents.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. Working with Arrays -->
+    <section id="s5">
+      <h2>5. Working with Arrays</h2>
+      <pre><code>{
+  name: "Rahul",
+  skills: ["Java", "Python", "MongoDB"],
+  scores: [80, 90, 75]
+}</code></pre>
+
+      <h3>A. Array Queries</h3>
+      <pre><code>// Exact array match (same elements AND same order)
+db.students.find({ skills: ["Java", "Python", "MongoDB"] })
+
+// Match one array element
+db.students.find({ skills: "Python" })
+
+// $in – At least one value
+db.students.find({ skills: { $in: ["Java", "Python"] } })
+
+// $all – All values (any order)
+db.students.find({ skills: { $all: ["Java", "Python"] } })
+
+// $size – Exact array length
+db.students.find({ skills: { $size: 3 } })</code></pre>
+
+      <h3>B. Array Update Operators</h3>
+      <table>
+        <thead>
+          <tr><th>Operator</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>$push</code></td><td>Add element (duplicates allowed)</td></tr>
+          <tr><td><code>$addToSet</code></td><td>Add only if not already present</td></tr>
+          <tr><td><code>$pop</code></td><td>Remove first (<code>-1</code>) or last (<code>1</code>) element</td></tr>
+          <tr><td><code>$pull</code></td><td>Remove all matching elements</td></tr>
+          <tr><td><code>$each</code></td><td>Add multiple elements (used with <code>$push</code> / <code>$addToSet</code>)</td></tr>
+        </tbody>
+      </table>
+
+      <pre><code>// $push
+db.students.updateOne({ name: "Rahul" }, { $push: { skills: "React" } })
+
+// $addToSet
+db.students.updateOne({ name: "Rahul" }, { $addToSet: { skills: "Python" } })
+
+// $pop
+{ $pop: { skills: 1 } }   // Remove last
+{ $pop: { skills: -1 } }  // Remove first
+
+// $pull
+db.students.updateOne({ name: "Rahul" }, { $pull: { scores: { $lt: 80 } } })
+
+// $each
+db.students.updateOne(
+  { name: "Rahul" },
+  {
+    $push: {
+      skills: { $each: ["React", "Node.js"] }
+    }
+  }
+)</code></pre>
+
+      <h3>C. Arrays of Embedded Documents</h3>
+      <pre><code>{
+  name: "Rahul",
+  results: [
+    { subject: "Math", score: 85 },
+    { subject: "Science", score: 72 }
+  ]
+}</code></pre>
+
+      <pre><code>// Dot notation
+db.students.find({ "results.subject": "Math" })
+
+// $elemMatch (ensures BOTH conditions match the SAME array element)
+db.students.find({
+  results: {
+    $elemMatch: {
+      subject: "Math",
+      score: { $gte: 80 }
+    }
+  }
+})</code></pre>
+
+      <div class="trap-box">
+        <strong>Exam Traps</strong>
+        <ul>
+          <li><code>$in</code> = any; <code>$all</code> = all.</li>
+          <li><code>$size</code> checks exact size.</li>
+          <li><code>$push</code> allows duplicates.</li>
+          <li><code>$addToSet</code> does not remove existing duplicates.</li>
+          <li><code>$pull</code> removes all matching elements.</li>
+          <li><code>$elemMatch</code> ensures conditions apply to the same element.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. Embedded Documents -->
+    <section id="s6">
+      <h2>6. Embedded Documents (Nested Objects)</h2>
+      <pre><code>{
+  name: "Rahul",
+  age: 25,
+  address: {
+    city: "Mumbai",
+    state: "Maharashtra",
+    pincode: 400001
+  }
+}</code></pre>
+
+      <h3>A. Query Nested Fields (Dot Notation)</h3>
+      <pre><code>db.employees.find({ "address.city": "Mumbai" })
+db.employees.find({ "address.pincode": { $gt: 400000 } })</code></pre>
+
+      <h3>B. Exact Embedded Document Match</h3>
+      <p><em>Requires the exact embedded document, including field order.</em></p>
+      <pre><code>db.employees.find({
+  address: {
+    city: "Mumbai",
+    state: "Maharashtra",
+    pincode: 400001
+  }
+})</code></pre>
+
+      <h3>C. Update Nested Fields</h3>
+      <pre><code>// Update only city
+db.employees.updateOne(
+  { name: "Rahul" },
+  { $set: { "address.city": "Pune" } }
+)
+
+// Replace the entire address object
+db.employees.updateOne(
+  { name: "Rahul" },
+  {
+    $set: {
+      address: {
+        city: "Pune",
+        state: "Maharashtra"
+      }
+    }
+  }
+)</code></pre>
+
+      <h3>D. Remove Nested Field</h3>
+      <pre><code>db.employees.updateOne(
+  { name: "Rahul" },
+  { $unset: { "address.pincode": "" } }
+)</code></pre>
+
+      <h3>E. Nested Projection</h3>
+      <pre><code>db.employees.find(
+  {},
+  { name: 1, "address.city": 1, _id: 0 }
+)</code></pre>
+
+      <h3>Embedded vs. References</h3>
+      <table>
+        <thead>
+          <tr><th>Embedded</th><th>References</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Stored inside parent document</td><td>Stored in separate documents</td></tr>
+          <tr><td>Convenient to retrieve together</td><td>May require <code>$lookup</code></td></tr>
+          <tr><td>Good for closely related data</td><td>Good for shared data</td></tr>
+        </tbody>
+      </table>
+
+      <div class="trap-box">
+        <strong>Exam Traps</strong>
+        <ul>
+          <li>Use <code>"address.city"</code> for nested queries.</li>
+          <li>Use dot notation to update one nested field.</li>
+          <li>Setting <code>address</code> as a whole replaces the previous object.</li>
+          <li>Exact object matching is different from matching one nested field.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. Bonus: Regex -->
+    <section id="s7">
+      <h2>7. Bonus: Regular Expressions (<code>$regex</code>)</h2>
+
+      <h3>Basic Syntax</h3>
+      <pre><code>db.users.find({ name: /A/ })
+// Equivalent:
+db.users.find({ name: { $regex: "A" } })</code></pre>
+
+      <h3>Case-Insensitive Search</h3>
+      <pre><code>db.users.find({ name: { $regex: "amit", $options: "i" } })
+// Equivalent:
+db.users.find({ name: /amit/i })</code></pre>
+
+      <h3>Important Symbols</h3>
+      <table>
+        <thead>
+          <tr><th>Symbol</th><th>Meaning</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>^</code></td><td>Starts with</td><td><code>/^A/</code></td></tr>
+          <tr><td><code>$</code></td><td>Ends with</td><td><code>/l$/</code></td></tr>
+          <tr><td><code>.*</code></td><td>Any characters, zero or more</td><td><code>/.*mit/</code></td></tr>
+          <tr><td><code>.</code></td><td>Any single character</td><td><code>/a.c/</code></td></tr>
+          <tr><td><code>i</code></td><td>Case-insensitive</td><td><code>/amit/i</code></td></tr>
+        </tbody>
+      </table>
+
+      <pre><code>db.users.find({ name: /^A/ })           // Starts with A
+db.users.find({ name: /l$/ })           // Ends with l
+db.users.find({ name: /mit/ })          // Contains mit
+db.users.find({ name: /amit/i })        // Case-insensitive
+db.users.find({ email: /gmail\.com$/ }) // Escape special characters</code></pre>
+
+      <div class="trap-box">
+        <strong>Exam Traps</strong>
+        <ul>
+          <li>Regex is case-sensitive by default.</li>
+          <li><code>/^A/</code> = starts with <code>A</code>; <code>/A$/</code> = ends with <code>A</code>; <code>/A/</code> = contains <code>A</code>.</li>
+          <li>SQL <code>LIKE '%abc%'</code> is similar to MongoDB <code>/abc/</code>.</li>
+          <li>Anchored prefix regex can use an appropriate index more efficiently than unanchored regex.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8. One-Page Operator Reference -->
+    <section id="s8">
+      <h2>8. One-Page Operator Reference</h2>
+      <table>
+        <thead>
+          <tr><th>Category</th><th>Operators / Commands</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Create</strong></td><td><code>insertOne</code>, <code>insertMany</code></td></tr>
+          <tr><td><strong>Read</strong></td><td><code>find</code>, <code>findOne</code></td></tr>
+          <tr><td><strong>Update</strong></td><td><code>updateOne</code>, <code>updateMany</code>, <code>replaceOne</code></td></tr>
+          <tr><td><strong>Delete</strong></td><td><code>deleteOne</code>, <code>deleteMany</code></td></tr>
+          <tr><td><strong>Comparison</strong></td><td><code>$eq</code>, <code>$ne</code>, <code>$gt</code>, <code>$gte</code>, <code>$lt</code>, <code>$lte</code></td></tr>
+          <tr><td><strong>Membership</strong></td><td><code>$in</code>, <code>$nin</code>, <code>$all</code></td></tr>
+          <tr><td><strong>Logical</strong></td><td><code>$and</code>, <code>$or</code>, <code>$not</code>, <code>$nor</code></td></tr>
+          <tr><td><strong>Update Fields</strong></td><td><code>$set</code>, <code>$unset</code>, <code>$inc</code>, <code>$rename</code></td></tr>
+          <tr><td><strong>Arrays</strong></td><td><code>$push</code>, <code>$pull</code>, <code>$pop</code>, <code>$addToSet</code>, <code>$each</code></td></tr>
+          <tr><td><strong>Nested Objects</strong></td><td>Dot notation</td></tr>
+          <tr><td><strong>Embedded Arrays</strong></td><td><code>$elemMatch</code></td></tr>
+          <tr><td><strong>Regex</strong></td><td><code>$regex</code>, <code>$options</code></td></tr>
+          <tr><td><strong>Type Checking</strong></td><td><code>$type</code></td></tr>
+          <tr><td><strong>Other</strong></td><td><code>$size</code>, <code>$exists</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 9. Essential Syntax Patterns -->
+    <section id="s9">
+      <h2>9. Essential Syntax Patterns to Memorize</h2>
+      <pre><code>// 1. Insert
+db.students.insertOne({ name: "Rahul", age: 25 })
+
+// 2. Find all
+db.students.find()
+
+// 3. Find with condition
+db.students.find({ age: { $gt: 20 } })
+
+// 4. Projection
+db.students.find({}, { name: 1, _id: 0 })
+
+// 5. Sort
+db.students.find().sort({ age: -1 })
+
+// 6. Update
+db.students.updateOne({ name: "Rahul" }, { $set: { age: 26 } })
+
+// 7. Increment
+db.students.updateOne({ name: "Rahul" }, { $inc: { age: 1 } })
+
+// 8. Delete
+db.students.deleteOne({ name: "Rahul" })
+
+// 9. Array search
+db.students.find({ skills: "Java" })
+
+// 10. Array update
+db.students.updateOne({ name: "Rahul" }, { $push: { skills: "React" } })
+
+// 11. Nested query
+db.students.find({ "address.city": "Pune" })
+
+// 12. Regex
+db.students.find({ name: /^R/i })</code></pre>
+    </section>
+
+    <!-- 10. Final Exam Strategy -->
+    <section id="s10">
+      <h2>10. Final Exam Strategy</h2>
+      <p>Prioritize these commonly confused MCQ topics:</p>
+      <ol class="strategy-list">
+        <li><code>updateOne()</code> vs <code>updateMany()</code> vs <code>replaceOne()</code></li>
+        <li><code>$set</code> vs <code>$unset</code> vs <code>$inc</code></li>
+        <li><code>$in</code> vs <code>$all</code></li>
+        <li><code>$push</code> vs <code>$addToSet</code></li>
+        <li><code>$pop</code> vs <code>$pull</code></li>
+        <li><code>$size</code> vs <code>$elemMatch</code></li>
+        <li>Dot notation vs exact embedded document matching</li>
+        <li>Updating one nested field vs replacing the entire nested object</li>
+        <li>Regex anchors <code>^</code> and <code>$</code></li>
+        <li>BSON types and <code>null</code> vs missing fields</li>
+      </ol>
+
+      <div class="tip-box">
+        <strong>Tip:</strong> Practice writing each syntax example in <code>mongosh</code> rather than only reading it, and focus on predicting the resulting document after update operations.
+      </div>
+    </section>
+  </div>
+  <script>
+  const btn = document.getElementById('theme-toggle');
+  if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark');
+    btn.textContent = '☀️ Light';
+  }
+  btn.addEventListener('click', () => {
+    const isDark = document.body.classList.toggle('dark');
+    btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  });
+</script>
+
+</body>
+</html>
