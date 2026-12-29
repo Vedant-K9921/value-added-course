@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Exam – Complete Quick Revision Notes</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2563eb;       /* Python Blue */
+      --accent-dark: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #1e293b;
+      --code-text: #e2e8f0;
+      --inline-code-bg: #eff1f3;
+      --output-bg: #f1f5f9;
+      --output-border: #94a3b8;
+      --trap-bg: #fff8e6;
+      --trap-border: #d97706;
+    }
+
+    /* Dark mode overrides (high-contrast) */
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-dark: #93c5fd;
+      --accent-soft: #162032;
+      --code-bg: #0b1120;
+      --inline-code-bg: #334155;
+      --output-bg: #0f172a;
+      --output-border: #475569;
+      --trap-bg: #2e2412;
+      --trap-border: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    #theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      z-index: 1000;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2rem;
+      color: var(--accent-dark);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .toc {
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    body.dark .toc {
+      border-color: #334155;
+    }
+
+    .toc strong {
+      display: block;
+      margin-bottom: 0.4rem;
+      color: var(--accent-dark);
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .toc-links a {
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .toc-links a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      margin-bottom: 2.25rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      color: var(--accent-dark);
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin: 1.35rem 0 0.5rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    h4 {
+      font-size: 1rem;
+      margin: 1rem 0 0.35rem;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0.4rem 0 0.75rem;
+    }
+
+    ul, ol {
+      margin: 0.4rem 0 0.9rem;
+      padding-left: 1.4rem;
+    }
+
+    li {
+      margin-bottom: 0.28rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.25rem;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #fafbfc;
+    }
+
+    body.dark tr:nth-child(even) td {
+      background-color: #162032;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background-color: var(--inline-code-bg);
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    pre {
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      padding: 0.95rem 1.15rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 0.5rem 0 0.75rem;
+      font-size: 0.89rem;
+      line-height: 1.5;
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    pre.output {
+      background-color: var(--output-bg);
+      color: var(--text);
+      border-left: 4px solid var(--output-border);
+      border-radius: 0 6px 6px 0;
+      padding: 0.65rem 1rem;
+      margin-top: -0.25rem;
+      margin-bottom: 1rem;
+      font-size: 0.86rem;
+    }
+
+    .trap-box {
+      background: var(--trap-bg);
+      border-left: 4px solid var(--trap-border);
+      border-radius: 0 6px 6px 0;
+      padding: 0.75rem 1.05rem;
+      margin: 0.85rem 0 0.75rem;
+    }
+
+    .trap-box strong {
+      color: #92400e;
+    }
+
+    body.dark .trap-box strong {
+      color: #fcd34d;
+    }
+
+    .memorize-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.55rem;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .memorize-grid li {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.91rem;
+      margin-bottom: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .container {
+        border: none;
+        box-shadow: none;
+        padding: 1rem;
+        max-width: 100%;
+      }
+      .toc, #theme-toggle {
+        display: none;
+      }
+      pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      section {
+        page-break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 1.25rem;
+      }
+      h1 {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button id="theme-toggle" type="button">🌙 Dark</button>
+
+  <div class="container">
+    <header>
+      <h1>Python Exam – Complete Quick Revision Notes</h1>
+      <p class="subtitle">Covers all syllabus topics with definitions, syntax, outputs, important differences, and exam gotchas.</p>
+    </header>
+
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Quick Jump</strong>
+      <div class="toc-links">
+        <a href="#s1">1. Introduction</a>
+        <a href="#s2">2. OOP</a>
+        <a href="#s3">3. Functions, Modules &amp; Packages</a>
+        <a href="#s5">5. Regular Expressions</a>
+        <a href="#s6">6. Exceptions &amp; Multithreading</a>
+        <a href="#s7">Important Differences</a>
+        <a href="#s8">Must Memorize (30)</a>
+      </div>
+    </nav>
+
+    <!-- 1. Introduction -->
+    <section id="s1">
+      <h2>1. Introduction</h2>
+
+      <h3>1.1 Data Types and Operators</h3>
+      <table>
+        <thead>
+          <tr><th>Data Type</th><th>Description</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>int</code></td><td>Integer</td><td><code>10</code></td></tr>
+          <tr><td><code>float</code></td><td>Decimal</td><td><code>10.5</code></td></tr>
+          <tr><td><code>complex</code></td><td>Complex number</td><td><code>2+3j</code></td></tr>
+          <tr><td><code>str</code></td><td>String</td><td><code>"Python"</code></td></tr>
+          <tr><td><code>bool</code></td><td>Boolean</td><td><code>True, False</code></td></tr>
+          <tr><td><code>list</code></td><td>Ordered, mutable collection</td><td><code>[1, 2, 3]</code></td></tr>
+          <tr><td><code>tuple</code></td><td>Ordered, immutable collection</td><td><code>(1, 2, 3)</code></td></tr>
+          <tr><td><code>set</code></td><td>Unordered collection of unique elements</td><td><code>{1, 2, 3}</code></td></tr>
+          <tr><td><code>dict</code></td><td>Key-value pairs</td><td><code>{"a": 10}</code></td></tr>
+        </tbody>
+      </table>
+
+      <h4>Type Conversion</h4>
+      <pre><code>int("10")       # 10
+float("10")     # 10.0
+str(100)        # "100"
+list((1, 2))    # [1, 2]</code></pre>
+
+      <h4>Operators</h4>
+      <table>
+        <thead>
+          <tr><th>Operator Type</th><th>Operators</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Arithmetic</strong></td><td><code>+, -, *, /, //, %, **</code></td></tr>
+          <tr><td><strong>Comparison</strong></td><td><code>==, !=, &gt;, &lt;, &gt;=, &lt;=</code></td></tr>
+          <tr><td><strong>Logical</strong></td><td><code>and, or, not</code></td></tr>
+          <tr><td><strong>Assignment</strong></td><td><code>=, +=, -=, *=, /=</code></td></tr>
+          <tr><td><strong>Bitwise</strong></td><td><code>&amp;, |, ^, ~, &lt;&lt;, &gt;&gt;</code></td></tr>
+          <tr><td><strong>Membership</strong></td><td><code>in, not in</code></td></tr>
+          <tr><td><strong>Identity</strong></td><td><code>is, is not</code></td></tr>
+        </tbody>
+      </table>
+
+      <ul>
+        <li><code>/</code> → Normal division.</li>
+        <li><code>//</code> → Floor division.</li>
+        <li><code>%</code> → Remainder.</li>
+        <li><code>**</code> → Power.</li>
+        <li><code>==</code> → Checks value equality; <code>is</code> → Checks object identity.</li>
+      </ul>
+
+      <pre><code>print(10 / 3)
+print(10 // 3)
+print(10 % 3)
+print(2 ** 3)</code></pre>
+      <pre class="output"><code>3.3333333333333335
+3
+1
+8</code></pre>
+
+      <h3>1.2 Python Object Types</h3>
+      <h4>Numbers</h4>
+      <pre><code>a = 10        # int: Whole numbers
+b = 10.5      # float: Decimal numbers
+c = 2 + 3j    # complex: Real and imaginary components</code></pre>
+
+      <h4>Strings (Ordered, Immutable)</h4>
+      <pre><code>s = "Python"
+
+print(s[0])
+print(s[1:4])
+print(s.upper())
+print(s.lower())
+print(s.replace("Py", "My"))</code></pre>
+      <pre class="output"><code>P
+yth
+PYTHON
+python
+Mython</code></pre>
+
+      <h4>Lists (Ordered, Mutable, Allows Duplicates &amp; Mixed Types)</h4>
+      <pre><code>a = [10, 20, 30]
+a.append(40)
+a.insert(1, 15)
+a.remove(20)
+print(a)</code></pre>
+      <pre class="output"><code>[10, 15, 30, 40]</code></pre>
+
+      <table>
+        <thead>
+          <tr><th>Method</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>append()</code></td><td>Adds an element</td></tr>
+          <tr><td><code>insert()</code></td><td>Inserts at an index</td></tr>
+          <tr><td><code>remove()</code></td><td>Removes specified value</td></tr>
+          <tr><td><code>pop()</code></td><td>Removes and returns an element</td></tr>
+          <tr><td><code>sort()</code></td><td>Sorts the list</td></tr>
+          <tr><td><code>reverse()</code></td><td>Reverses the list</td></tr>
+          <tr><td><code>clear()</code></td><td>Removes all elements</td></tr>
+        </tbody>
+      </table>
+
+      <h4>Dictionaries (Key-Value Pairs, Mutable, Unique Hashable Keys)</h4>
+      <pre><code>student = {"name": "Rahul", "age": 20}
+print(student["name"])
+
+student["age"] = 21
+student["city"] = "Pune"
+print(student)</code></pre>
+      <pre class="output"><code>Rahul
+{'name': 'Rahul', 'age': 21, 'city': 'Pune'}</code></pre>
+      <p><strong>Important methods:</strong> <code>keys()</code>, <code>values()</code>, <code>items()</code>, <code>get()</code>, <code>update()</code>, <code>pop()</code>.</p>
+
+      <h4>Tuples (Ordered, Immutable, Allows Duplicates)</h4>
+      <pre><code>t = (10, 20, 30)
+print(t[0])
+print(t.count(10))
+print(t.index(20))
+
+single = (10,)  # Single-element tuple requires trailing comma</code></pre>
+      <pre class="output"><code>10
+1
+1</code></pre>
+
+      <h4>List Comprehension</h4>
+      <pre><code># Syntax: [expression for item in iterable if condition]
+squares = [x*x for x in range(1, 5)]
+print(squares)</code></pre>
+      <pre class="output"><code>[1, 4, 9, 16]</code></pre>
+
+      <h3>1.3 Python Blocks and Program Flow Control</h3>
+      <p>Python uses <strong>indentation</strong> to define code blocks.</p>
+      <pre><code># Conditional statements
+if x > 10:
+    print("High")
+elif x == 10:
+    print("Equal")
+else:
+    print("Low")
+
+# for Loop
+for i in range(1, 4):
+    print(i)
+
+# while Loop
+i = 1
+while i <= 3:
+    print(i)
+    i += 1</code></pre>
+
+      <table>
+        <thead>
+          <tr><th>Statement</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>break</code></td><td>Terminates loop</td></tr>
+          <tr><td><code>continue</code></td><td>Skips current iteration</td></tr>
+          <tr><td><code>pass</code></td><td>Does nothing (empty placeholder)</td></tr>
+          <tr><td><code>else</code></td><td>Executes when loop finishes without <code>break</code></td></tr>
+        </tbody>
+      </table>
+
+      <pre><code>for i in range(5):
+    if i == 3:
+        break
+    print(i)
+else:
+    print("Completed")</code></pre>
+      <pre class="output"><code>0
+1
+2</code></pre>
+
+      <div class="trap-box">
+        <strong>Exam Gotcha:</strong> Loop <code>else</code> does not execute if the loop terminates through <code>break</code>.
+      </div>
+
+      <h3>1.4 File Operations</h3>
+      <table>
+        <thead>
+          <tr><th>Mode</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>r</code></td><td>Read</td></tr>
+          <tr><td><code>w</code></td><td>Write; overwrites existing content</td></tr>
+          <tr><td><code>a</code></td><td>Append</td></tr>
+          <tr><td><code>x</code></td><td>Create new file</td></tr>
+          <tr><td><code>r+</code></td><td>Read and write</td></tr>
+          <tr><td><code>b</code></td><td>Binary mode</td></tr>
+          <tr><td><code>t</code></td><td>Text mode</td></tr>
+        </tbody>
+      </table>
+
+      <table>
+        <thead>
+          <tr><th>Function</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>read()</code></td><td>Reads entire content or specified number of characters</td></tr>
+          <tr><td><code>readline()</code></td><td>Reads one line</td></tr>
+          <tr><td><code>readlines()</code></td><td>Returns lines as a list</td></tr>
+          <tr><td><code>write()</code></td><td>Writes a string</td></tr>
+          <tr><td><code>writelines()</code></td><td>Writes multiple strings</td></tr>
+        </tbody>
+      </table>
+
+      <pre><code>with open("data.txt", "w") as f:
+    f.write("Hello Python\n")
+    f.writelines(["Java\n", "C++\n"])
+
+with open("data.txt", "r") as f:
+    print(f.read())</code></pre>
+      <pre class="output"><code>Hello Python
+Java
+C++</code></pre>
+
+      <pre><code># File Pointer: seek() moves the file pointer
+with open("data.txt", "r") as f:
+    print(f.read(5))
+    f.seek(0)
+    print(f.read(5))</code></pre>
+      <pre class="output"><code>Hello
+Hello</code></pre>
+
+      <div class="trap-box">
+        <strong>Important:</strong> <code>with open()</code> automatically closes the file.
+      </div>
+    </section>
+
+    <!-- 2. Object-Oriented Programming -->
+    <section id="s2">
+      <h2>2. Object-Oriented Programming</h2>
+
+      <h3>2.1 Class and Object</h3>
+      <ul>
+        <li><strong>Class:</strong> Blueprint for creating objects.</li>
+        <li><strong>Object:</strong> Instance of a class.</li>
+        <li><strong>Method:</strong> Function defined inside a class.</li>
+        <li><strong><code>self</code>:</strong> Refers to the current object.</li>
+      </ul>
+
+      <pre><code>class Student:
+    college = "ABC"  # Class variable
+
+    def display(self):
+        print("Hello Student")
+
+s = Student()
+s.display()
+print(s.college, Student.college)</code></pre>
+      <pre class="output"><code>Hello Student
+ABC ABC</code></pre>
+
+      <h3>2.2 Getter and Setter Methods</h3>
+      <pre><code>class Student:
+    def __init__(self):
+        self._age = 0
+
+    def get_age(self):
+        return self._age
+
+    def set_age(self, age):
+        if age >= 0:
+            self._age = age
+
+s = Student()
+s.set_age(20)
+print(s.get_age())</code></pre>
+      <pre class="output"><code>20</code></pre>
+      <div class="trap-box">
+        <strong>Exam Point:</strong> Python uses naming conventions such as <code>_age</code> for protected-style attributes; this is not strict access control.
+      </div>
+
+      <h3>2.3 Constructors and Destructors</h3>
+      <pre><code># Constructor: __init__()
+class Student:
+    def __init__(self, name):
+        self.name = name
+
+s = Student("Rahul")
+print(s.name)
+
+# Destructor: __del__()
+class Demo:
+    def __del__(self):
+        print("Object destroyed")
+
+d = Demo()
+del d</code></pre>
+      <pre class="output"><code>Rahul
+Object destroyed</code></pre>
+      <div class="trap-box">
+        <strong>Exam Gotcha:</strong> Exact destructor execution timing is not guaranteed in every Python implementation.
+      </div>
+
+      <h3>2.4 Inheritance, <code>super()</code> and Operator Overloading</h3>
+      <p><strong>Types of inheritance:</strong> Single, Multiple, Multilevel, Hierarchical, Hybrid.</p>
+      <pre><code>class Parent:
+    def show(self):
+        print("Parent")
+
+class Child(Parent):
+    def show(self):
+        super().show()
+        print("Child")
+
+Child().show()</code></pre>
+      <pre class="output"><code>Parent
+Child</code></pre>
+
+      <h4>Operator Overloading</h4>
+      <pre><code>class Number:
+    def __init__(self, value):
+        self.value = value
+
+    def __add__(self, other):
+        return self.value + other.value
+
+print(Number(10) + Number(20))</code></pre>
+      <pre class="output"><code>30</code></pre>
+
+      <table>
+        <thead>
+          <tr><th>Operator</th><th>Magic Method</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>+</code></td><td><code>__add__()</code></td></tr>
+          <tr><td><code>-</code></td><td><code>__sub__()</code></td></tr>
+          <tr><td><code>*</code></td><td><code>__mul__()</code></td></tr>
+          <tr><td><code>==</code></td><td><code>__eq__()</code></td></tr>
+          <tr><td><code>&lt;</code></td><td><code>__lt__()</code></td></tr>
+          <tr><td><code>&gt;</code></td><td><code>__gt__()</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>2.5 Static and Class Methods</h3>
+      <pre><code>class Demo:
+    college = "ABC"
+
+    @staticmethod
+    def add(a, b):
+        return a + b
+
+    @classmethod
+    def show(cls):
+        print(cls.college)
+
+print(Demo.add(10, 20))
+Demo.show()</code></pre>
+      <pre class="output"><code>30
+ABC</code></pre>
+
+      <table>
+        <thead>
+          <tr><th>Instance Method</th><th>Class Method</th><th>Static Method</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Uses <code>self</code></td><td>Uses <code>cls</code></td><td>No automatic first argument</td></tr>
+          <tr><td>Works with object</td><td>Works with class</td><td>Utility operation</td></tr>
+          <tr><td>No decorator required</td><td><code>@classmethod</code></td><td><code>@staticmethod</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>2.6 Delegation and Container</h3>
+      <pre><code># Delegation: one object forwards work to another
+class Engine:
+    def start(self):
+        print("Engine started")
+
+class Car:
+    def __init__(self):
+        self.engine = Engine()
+
+    def start(self):
+        self.engine.start()
+
+Car().start()
+
+# Container: one object stores other objects
+class Student:
+    def __init__(self, name):
+        self.name = name
+
+class School:
+    def __init__(self):
+        self.students = []
+
+    def add_student(self, student):
+        self.students.append(student)
+
+s = School()
+s.add_student(Student("Rahul"))
+s.add_student(Student("Amit"))
+for student in s.students:
+    print(student.name)</code></pre>
+      <pre class="output"><code>Engine started
+Rahul
+Amit</code></pre>
+    </section>
+
+    <!-- 3. Functions, Modules and Packages -->
+    <section id="s3">
+      <h2>3. Python Functions, Modules and Packages</h2>
+
+      <h3>3.1 Function Basics</h3>
+      <p><strong>LEGB Scope Rule:</strong> <code>Local → Enclosing → Global → Built-in</code>.</p>
+      <table>
+        <thead>
+          <tr><th>Scope</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Local</strong></td><td>Inside function</td></tr>
+          <tr><td><strong>Enclosing</strong></td><td>In an outer function</td></tr>
+          <tr><td><strong>Global</strong></td><td>Outside function</td></tr>
+          <tr><td><strong>Built-in</strong></td><td>Python predefined names</td></tr>
+        </tbody>
+      </table>
+
+      <pre><code># global keyword
+x = 10
+def change():
+    global x
+    x = 20
+change()
+print(x)  # 20
+
+# nonlocal keyword (modifies nearest enclosing function scope)
+def outer():
+    x = 10
+    def inner():
+        nonlocal x
+        x = 20
+    inner()
+    print(x)
+outer()  # 20
+
+# *args and **kwargs
+def demo(*args, **kwargs):
+    print(args)
+    print(kwargs)
+demo(1, 2, name="Rahul")
+
+# Lambda function
+square = lambda x: x * x
+print(square(5))  # 25</code></pre>
+      <pre class="output"><code>20
+20
+(1, 2)
+{'name': 'Rahul'}
+25</code></pre>
+
+      <p><strong>Argument Types:</strong> Positional, Keyword, Default, Variable-length (<code>*args</code>), Keyword variable-length (<code>**kwargs</code>).</p>
+
+      <h3>3.2 Decorators and Generators</h3>
+      <pre><code># Decorator (@decorator is equivalent to hello = decorator(hello))
+def decorator(func):
+    def wrapper():
+        print("Before")
+        func()
+        print("After")
+    return wrapper
+
+@decorator
+def hello():
+    print("Hello")
+
+hello()</code></pre>
+      <pre class="output"><code>Before
+Hello
+After</code></pre>
+
+      <pre><code># Generator (produces values lazily using yield)
+def numbers():
+    yield 1
+    yield 2
+    yield 3
+
+for n in numbers():
+    print(n)</code></pre>
+      <pre class="output"><code>1
+2
+3</code></pre>
+
+      <table>
+        <thead>
+          <tr><th><code>return</code></th><th><code>yield</code></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Returns a value</td><td>Produces a value</td></tr>
+          <tr><td>Ends function execution</td><td>Pauses function execution</td></tr>
+          <tr><td>Normal function</td><td>Generator function when executed</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3.3 Modules, Namespaces and Built-in Functional Tools</h3>
+      <pre><code>import math
+import random
+import datetime
+import importlib
+from functools import reduce
+
+print(math.sqrt(25))          # 5.0
+print(math.factorial(5))      # 120
+print(random.randint(1, 10))  # Random int in [1, 10]
+print(datetime.date(2026, 12, 28))
+
+# Reloading a module
+# importlib.reload(mymodule)
+
+# Functional tools
+print(list(map(lambda x: x * 2, [1, 2, 3])))
+print(list(filter(lambda x: x % 2 == 0, [1, 2, 3, 4])))
+print(reduce(lambda a, b: a + b, [1, 2, 3, 4]))</code></pre>
+      <pre class="output"><code>5.0
+120
+2026-12-28
+[2, 4, 6]
+[2, 4]
+10</code></pre>
+
+      <table>
+        <thead>
+          <tr><th>Function</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>map()</code></td><td>Transform elements</td></tr>
+          <tr><td><code>filter()</code></td><td>Select elements</td></tr>
+          <tr><td><code>reduce()</code></td><td>Combine elements into one result</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3.4 Packages and Asyncio</h3>
+      <pre><code># Package structure
+mypackage/
+    __init__.py
+    module1.py
+    module2.py
+
+# Import styles
+import math
+from math import sqrt
+import math as m
+from math import *  # Discouraged: namespace conflicts</code></pre>
+      <p><strong>Namespace Packages:</strong> Can span multiple directories and do not require an <code>__init__.py</code> file.</p>
+
+      <h4>Asyncio</h4>
+      <ul>
+        <li><code>async</code>: Defines a coroutine.</li>
+        <li><code>await</code>: Waits for an asynchronous operation.</li>
+        <li><code>asyncio.run()</code>: Runs an asynchronous entry point.</li>
+        <li><code>asyncio.sleep()</code>: Pauses a coroutine without blocking the event loop.</li>
+      </ul>
+      <pre><code>import asyncio
+
+async def main():
+    print("Start")
+    await asyncio.sleep(1)
+    print("End")
+
+asyncio.run(main())</code></pre>
+      <pre class="output"><code>Start
+End</code></pre>
+    </section>
+
+    <!-- 5. Regular Expressions -->
+    <section id="s5">
+      <h2>5. Regular Expressions (<code>re</code> module)</h2>
+
+      <h3>5.1 Metacharacters</h3>
+      <table>
+        <thead>
+          <tr><th>Symbol</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>.</code></td><td>Any character except newline by default</td></tr>
+          <tr><td><code>^</code> / <code>$</code></td><td>Beginning / End of string or line</td></tr>
+          <tr><td><code>*</code> / <code>+</code> / <code>?</code></td><td>0 or more / 1 or more / 0 or 1</td></tr>
+          <tr><td><code>{n}</code> / <code>{n,m}</code></td><td>Exactly n / Between n and m repetitions</td></tr>
+          <tr><td><code>[]</code> / <code>[^]</code></td><td>Character set / Negated character set</td></tr>
+          <tr><td><code>()</code> / <code>|</code></td><td>Capturing group / Alternation</td></tr>
+          <tr><td><code>\d</code> / <code>\D</code></td><td>Digit / Non-digit</td></tr>
+          <tr><td><code>\w</code> / <code>\W</code></td><td>Word character / Non-word character</td></tr>
+          <tr><td><code>\s</code> / <code>\S</code></td><td>Whitespace / Non-whitespace</td></tr>
+          <tr><td><code>\b</code> / <code>\B</code></td><td>Word boundary / Not a word boundary</td></tr>
+        </tbody>
+      </table>
+
+      <pre><code>import re
+print(re.findall(r"\d+", "Age 20, Marks 90"))  # Always prefer raw strings r"..."</code></pre>
+      <pre class="output"><code>['20', '90']</code></pre>
+
+      <h3>5.2 Flags, Substitution &amp; Splitting</h3>
+      <ul>
+        <li><code>re.IGNORECASE</code>: Ignore case differences.</li>
+        <li><code>re.MULTILINE</code>: <code>^</code> and <code>$</code> work on each line.</li>
+        <li><code>re.DOTALL</code>: <code>.</code> also matches newline.</li>
+        <li><code>r"(?:Mr|Ms)\."</code>: Non-capturing group.</li>
+      </ul>
+      <pre><code>re.search(r"(\d+)-(\d+)", "12-34").groups()  # ('12', '34')
+re.sub(r"\d", "*", "abc123")                 # 'abc***'
+re.split(r"[,;]", "a,b;c")                   # ['a', 'b', 'c']</code></pre>
+
+      <h3>5.3 Lookahead and Lookbehind</h3>
+      <table>
+        <thead>
+          <tr><th>Type</th><th>Syntax</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Positive lookahead</td><td><code>(?=...)</code></td><td>Must follow</td></tr>
+          <tr><td>Negative lookahead</td><td><code>(?!...)</code></td><td>Must not follow</td></tr>
+          <tr><td>Positive lookbehind</td><td><code>(?&lt;=...)</code></td><td>Must precede</td></tr>
+          <tr><td>Negative lookbehind</td><td><code>(?&lt;!...)</code></td><td>Must not precede</td></tr>
+        </tbody>
+      </table>
+      <pre><code>text = "$100 €200 $300"
+print(re.findall(r"(?<=\$)\d+", text))</code></pre>
+      <pre class="output"><code>['100', '300']</code></pre>
+      <div class="trap-box">
+        <strong>Important:</strong> Python's standard <code>re</code> module requires fixed-length lookbehind patterns.
+      </div>
+
+      <h3>5.4 &amp; 5.5 Pattern Functions &amp; Common Recipes</h3>
+      <table>
+        <thead>
+          <tr><th>Function</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>re.match()</code></td><td>Matches from <strong>beginning</strong></td></tr>
+          <tr><td><code>re.search()</code></td><td>Finds first match <strong>anywhere</strong></td></tr>
+          <tr><td><code>re.findall()</code></td><td>Returns all matches as a list</td></tr>
+          <tr><td><code>re.finditer()</code></td><td>Returns iterator of match objects</td></tr>
+          <tr><td><code>re.fullmatch()</code></td><td>Checks <strong>entire string</strong></td></tr>
+          <tr><td><code>re.sub()</code></td><td>Replaces matches</td></tr>
+          <tr><td><code>re.split()</code></td><td>Splits based on pattern</td></tr>
+          <tr><td><code>re.compile()</code></td><td>Compiles reusable pattern</td></tr>
+        </tbody>
+      </table>
+
+      <h3>5.6 Examples and Use Cases</h3>
+      <pre><code># 10 digits
+r"^[0-9]{10}$"
+
+# Email validation
+r"^[\w.-]+@[\w.-]+\.[a-zA-Z]{2,}$"
+
+# Password (upper, lower, digit, min 8 chars)
+r"^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}$"
+
+# URL validation
+r"^https?://[\w.-]+\.[a-zA-Z]{2,}(/\S*)?$"
+
+# Extract dates (DD-MM-YYYY) & times (HH:MM)
+r"\b\d{2}-\d{2}-\d{4}\b"
+r"\b(?:[01]\d|2[0-3]):[0-5]\d\b"
+
+# Clean text
+re.sub(r"[^a-zA-Z0-9 ]", "", text)
+
+# CSV parsing (use csv module, not regex)
+import csv
+with open("data.csv", "r") as f:
+    for row in csv.reader(f):
+        print(row)</code></pre>
+    </section>
+
+    <!-- 6. Exception Handling and Multithreading -->
+    <section id="s6">
+      <h2>6. Exception Handling and Multithreading</h2>
+
+      <h3>6.1 Exception Handling</h3>
+      <pre><code>try:
+    x = int("10")
+except ValueError:
+    print("Invalid")
+else:
+    print("Success")      # Runs only if NO exception occurred
+finally:
+    print("Finished")     # Cleanup block (always runs)
+
+# Raising an exception manually
+age = 15
+if age < 18:
+    raise ValueError("Not eligible")</code></pre>
+      <pre class="output"><code>Success
+Finished</code></pre>
+
+      <table>
+        <thead>
+          <tr><th>Exception</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ValueError</code></td><td>Invalid value</td></tr>
+          <tr><td><code>TypeError</code></td><td>Invalid type operation</td></tr>
+          <tr><td><code>ZeroDivisionError</code></td><td>Division by zero</td></tr>
+          <tr><td><code>IndexError</code></td><td>Invalid index</td></tr>
+          <tr><td><code>KeyError</code></td><td>Missing dictionary key</td></tr>
+          <tr><td><code>NameError</code></td><td>Undefined variable</td></tr>
+          <tr><td><code>FileNotFoundError</code></td><td>File not found</td></tr>
+        </tbody>
+      </table>
+
+      <h3>6.2 Multithreading and Synchronization</h3>
+      <table>
+        <thead>
+          <tr><th>Method</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>start()</code></td><td>Starts a new thread</td></tr>
+          <tr><td><code>run()</code></td><td>Executes thread target</td></tr>
+          <tr><td><code>join()</code></td><td>Waits for thread completion</td></tr>
+          <tr><td><code>is_alive()</code></td><td>Checks whether thread is active</td></tr>
+          <tr><td><code>time.sleep()</code></td><td>Pauses current thread</td></tr>
+        </tbody>
+      </table>
+
+      <pre><code>import threading
+
+counter = 0
+lock = threading.Lock()
+
+def increment():
+    global counter
+    for _ in range(1000):
+        with lock:
+            counter += 1
+
+t1 = threading.Thread(target=increment)
+t2 = threading.Thread(target=increment)
+t1.start(); t2.start()
+t1.join(); t2.join()
+
+print(counter)</code></pre>
+      <pre class="output"><code>2000</code></pre>
+
+      <table>
+        <thead>
+          <tr><th>Multithreading</th><th>Multiprocessing</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Multiple threads</td><td>Multiple processes</td></tr>
+          <tr><td>Shared memory</td><td>Separate memory by default</td></tr>
+          <tr><td>Lightweight</td><td>More resource-intensive</td></tr>
+          <tr><td>Good for I/O-bound tasks</td><td>Good for CPU-bound tasks</td></tr>
+        </tbody>
+      </table>
+
+      <div class="trap-box">
+        <strong>GIL:</strong> In standard CPython builds, the Global Interpreter Lock generally allows only one thread at a time to execute Python bytecode, which limits CPU-bound multithreading.
+      </div>
+    </section>
+
+    <!-- Most Important Differences -->
+    <section id="s7">
+      <h2>Final Exam – Most Important Differences</h2>
+      <table>
+        <thead>
+          <tr><th>Topic 1</th><th>Topic 2</th><th>Difference</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>List</td><td>Tuple</td><td>Mutable vs immutable</td></tr>
+          <tr><td><code>==</code></td><td><code>is</code></td><td>Value equality vs identity</td></tr>
+          <tr><td><code>break</code></td><td><code>continue</code></td><td>Stops loop vs skips iteration</td></tr>
+          <tr><td><code>pass</code></td><td><code>continue</code></td><td>Does nothing vs skips iteration</td></tr>
+          <tr><td><code>read()</code></td><td><code>readline()</code></td><td>Reads content vs one line</td></tr>
+          <tr><td><code>write()</code></td><td><code>writelines()</code></td><td>Writes string vs iterable of strings</td></tr>
+          <tr><td>Class</td><td>Object</td><td>Blueprint vs instance</td></tr>
+          <tr><td>Constructor</td><td>Destructor</td><td>Initialization vs finalization</td></tr>
+          <tr><td>Instance method</td><td>Static method</td><td>Uses <code>self</code> vs no automatic first argument</td></tr>
+          <tr><td>Static method</td><td>Class method</td><td>No automatic class argument vs receives <code>cls</code></td></tr>
+          <tr><td>Inheritance</td><td>Delegation</td><td>Deriving from a class vs forwarding work to another object</td></tr>
+          <tr><td><code>global</code></td><td><code>nonlocal</code></td><td>Global scope vs enclosing function scope</td></tr>
+          <tr><td><code>return</code></td><td><code>yield</code></td><td>Returns and ends vs produces and pauses</td></tr>
+          <tr><td>Decorator</td><td>Generator</td><td>Modifies function behavior vs produces values lazily</td></tr>
+          <tr><td><code>map()</code></td><td><code>filter()</code></td><td>Transforms vs selects</td></tr>
+          <tr><td><code>match()</code></td><td><code>search()</code></td><td>Beginning vs anywhere</td></tr>
+          <tr><td><code>search()</code></td><td><code>fullmatch()</code></td><td>Partial match vs entire string</td></tr>
+          <tr><td>Lookahead</td><td>Lookbehind</td><td>Checks after vs before</td></tr>
+          <tr><td><code>except</code></td><td><code>finally</code></td><td>Handles exception vs cleanup block</td></tr>
+          <tr><td><code>start()</code></td><td><code>join()</code></td><td>Starts thread vs waits for thread</td></tr>
+          <tr><td>Thread</td><td>Process</td><td>Shared process memory vs separate process memory by default</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Must Memorize -->
+    <section id="s8">
+      <h2>Last-Minute Revision: Must Memorize</h2>
+      <ul class="memorize-grid">
+        <li><strong>1.</strong> List: Mutable; Tuple: Immutable.</li>
+        <li><strong>2.</strong> Dictionary: Key-value pairs.</li>
+        <li><strong>3.</strong> <code>//</code>: Floor division.</li>
+        <li><strong>4.</strong> <code>is</code>: Object identity.</li>
+        <li><strong>5.</strong> <code>break</code>: Terminates loop.</li>
+        <li><strong>6.</strong> <code>continue</code>: Skips iteration.</li>
+        <li><strong>7.</strong> <code>pass</code>: Empty placeholder.</li>
+        <li><strong>8.</strong> <code>__init__()</code>: Constructor.</li>
+        <li><strong>9.</strong> <code>__del__()</code>: Destructor.</li>
+        <li><strong>10.</strong> <code>super()</code>: Next class in MRO.</li>
+        <li><strong>11.</strong> <code>@staticmethod</code>: No <code>self</code> or <code>cls</code>.</li>
+        <li><strong>12.</strong> <code>@classmethod</code>: Receives <code>cls</code>.</li>
+        <li><strong>13.</strong> <code>yield</code>: Generator behavior.</li>
+        <li><strong>14.</strong> <code>lambda</code>: Anonymous function.</li>
+        <li><strong>15.</strong> <code>map()</code>: Transform.</li>
+        <li><strong>16.</strong> <code>filter()</code>: Select.</li>
+        <li><strong>17.</strong> <code>reduce()</code>: Combine into one value.</li>
+        <li><strong>18.</strong> <code>async</code> &amp; <code>await</code>: Async programming.</li>
+        <li><strong>19.</strong> <code>re.match()</code>: Beginning of string.</li>
+        <li><strong>20.</strong> <code>re.search()</code>: Anywhere.</li>
+        <li><strong>21.</strong> <code>re.findall()</code>: All matches.</li>
+        <li><strong>22.</strong> <code>re.fullmatch()</code>: Entire string.</li>
+        <li><strong>23.</strong> <code>(?=...)</code>: Positive lookahead.</li>
+        <li><strong>24.</strong> <code>(?&lt;=...)</code>: Positive lookbehind.</li>
+        <li><strong>25.</strong> <code>try-except</code>: Exception handling.</li>
+        <li><strong>26.</strong> <code>finally</code>: Cleanup block.</li>
+        <li><strong>27.</strong> <code>raise</code>: Manually raises exception.</li>
+        <li><strong>28.</strong> <code>sleep()</code>: Pauses current thread.</li>
+        <li><strong>29.</strong> <code>join()</code>: Waits for thread completion.</li>
+        <li><strong>30.</strong> <code>Lock()</code>: Synchronizes shared resources.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const btn = document.getElementById('theme-toggle');
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark');
+      btn.textContent = '☀️ Light';
+    }
+    btn.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
