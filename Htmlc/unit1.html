@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1: Linked List – DSA Viva Revision</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --muted: #57606a;
+      --border: #d0d7de;
+      --accent: #0284c7;       /* DSA Cyan-Blue */
+      --accent-dark: #0369a1;
+      --accent-soft: #e0f2fe;
+      --code-bg: #1e293b;
+      --code-text: #e2e8f0;
+      --inline-code-bg: #eff1f3;
+      --viva-bg: #fff8e6;
+      --viva-border: #d97706;
+      --tip-bg: #eef6ff;
+      --tip-border: #2563eb;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-dark: #7dd3fc;
+      --accent-soft: #162032;
+      --code-bg: #0b1120;
+      --inline-code-bg: #334155;
+      --viva-bg: #2e2412;
+      --viva-border: #fbbf24;
+      --tip-bg: #172554;
+      --tip-border: #60a5fa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+
+    #theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      z-index: 1000;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Multi-page Top Navigation */
+    .unit-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .unit-nav a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--bg);
+      transition: all 0.15s ease;
+    }
+
+    .unit-nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .unit-nav a.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    body.dark .unit-nav a.active {
+      color: #0f172a;
+    }
+
+    header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .unit-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 2rem;
+      color: var(--accent-dark);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .toc {
+      background: var(--accent-soft);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    body.dark .toc { border-color: #334155; }
+
+    .toc strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--accent-dark);
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .toc-links a {
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .toc-links a:hover { text-decoration: underline; }
+
+    section {
+      margin-bottom: 2.25rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: var(--accent-dark);
+      margin: 0 0 0.75rem;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      margin: 1.25rem 0 0.5rem;
+      color: var(--text);
+    }
+
+    .def-box {
+      background: var(--tip-bg);
+      border-left: 4px solid var(--tip-border);
+      border-radius: 0 6px 6px 0;
+      padding: 0.85rem 1.1rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .def-box strong {
+      color: var(--accent-dark);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: -0.6rem 0 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.2rem;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td { background-color: #fafbfc; }
+    body.dark tr:nth-child(even) td { background-color: #162032; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: var(--inline-code-bg);
+      padding: 0.12em 0.38em;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    .viva-box {
+      background: var(--viva-bg);
+      border-left: 4px solid var(--viva-border);
+      border-radius: 0 6px 6px 0;
+      padding: 0.85rem 1.1rem;
+      margin-top: 1rem;
+    }
+
+    .viva-box > strong {
+      color: #92400e;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    body.dark .viva-box > strong { color: #fcd34d; }
+
+    .viva-box ol {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    .viva-box li { margin-bottom: 0.45rem; }
+    .viva-box li:last-child { margin-bottom: 0; }
+
+    .viva-q { font-weight: 600; display: block; }
+
+    /* Bottom Prev / Next Pagination */
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      gap: 1rem;
+    }
+
+    .pager a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+    }
+
+    .pager a:hover { border-color: var(--accent); }
+    .pager .spacer { flex: 1; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { border: none; box-shadow: none; padding: 1rem; max-width: 100%; }
+      .toc, .unit-nav, .pager, #theme-toggle { display: none; }
+      section { page-break-inside: avoid; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem; }
+      h1 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <button id="theme-toggle" type="button">🌙 Dark</button>
+
+  <div class="container">
+    <nav class="unit-nav" aria-label="Units">
+      <a href="unit1.html" class="active">Unit 1: Linked List</a>
+      <a href="unit2.html">Unit 2</a>
+      <a href="unit3.html">Unit 3</a>
+      <a href="unit4.html">Unit 4</a>
+      <a href="unit5.html">Unit 5</a>
+    </nav>
+
+    <header>
+      <span class="unit-badge">Unit 1 of 5 • Viva Revision</span>
+      <h1>Unit 1: Linked List</h1>
+      <p class="subtitle">Definitions, complexities, comparisons, and tricky viva questions.</p>
+    </header>
+
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Quick Jump</strong>
+      <div class="toc-links">
+        <a href="#s1">1. Introduction</a>
+        <a href="#s2">2. Singly Linked List (SLL)</a>
+        <a href="#s3">3. Doubly Linked List (DLL)</a>
+        <a href="#s4">4. Circular Linked List (CLL)</a>
+        <a href="#s5">Must-Remember Viva Facts</a>
+      </div>
+    </nav>
+
+    <!-- 1. Introduction -->
+    <section id="s1">
+      <h2>1. Introduction to Linked List</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        A Linked List is a linear, dynamic data structure consisting of nodes, where each node contains data and a pointer (link) to the next node. Unlike arrays, linked list elements are not stored in contiguous memory locations.
+      </div>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <table>
+        <thead>
+          <tr><th>Operation</th><th>Best</th><th>Average</th><th>Worst</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Access</td><td><code>O(1)*</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+          <tr><td>Search</td><td><code>O(1)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+          <tr><td>Insertion at beginning</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Insertion at end</td><td><code>O(1)*</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+          <tr><td>Deletion at beginning</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Deletion by value</td><td><code>O(1)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Space Complexity:</strong> <code>O(n)</code> for <em>n</em> nodes. <em>*Assuming a suitable pointer is already available; end insertion is <code>O(1)</code> when a tail pointer is maintained.</em></p>
+
+      <h3>Key Comparisons: Array vs Linked List</h3>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Array</th><th>Linked List</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Memory</td><td>Contiguous</td><td>Non-contiguous</td></tr>
+          <tr><td>Size</td><td>Usually fixed (static array)</td><td>Dynamic</td></tr>
+          <tr><td>Random access</td><td><code>O(1)</code></td><td><code>O(n)</code></td></tr>
+          <tr><td>Insertion at beginning</td><td><code>O(n)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Memory overhead</td><td>Low</td><td>Extra pointer storage</td></tr>
+          <tr><td>Cache performance</td><td>Better</td><td>Generally worse</td></tr>
+        </tbody>
+      </table>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">Why is a linked list called a dynamic data structure?</span>
+            Because memory is allocated and deallocated at runtime as nodes are inserted or deleted.
+          </li>
+          <li>
+            <span class="viva-q">Can we access the 5th element directly in a linked list?</span>
+            No, we must traverse sequentially from the head, taking <code>O(n)</code> time.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 2. SLL -->
+    <section id="s2">
+      <h2>2. Singly Linked List (SLL)</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        A Singly Linked List is a collection of nodes where each node contains data and a pointer to the next node. The last node points to <code>NULL</code>, indicating the end of the list.
+      </div>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <table>
+        <thead>
+          <tr><th>Operation</th><th>Best</th><th>Average</th><th>Worst</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Traversal</td><td><code>O(n)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+          <tr><td>Search</td><td><code>O(1)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+          <tr><td>Insert at beginning</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Insert at end</td><td><code>O(1)*</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+          <tr><td>Delete at beginning</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Delete at end</td><td><code>O(n)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Space Complexity:</strong> <code>O(n)</code>. <em>*With a tail pointer, insertion at end is <code>O(1)</code>.</em></p>
+
+      <h3>Key Points</h3>
+      <ul>
+        <li>Traversal is possible only in the forward direction.</li>
+        <li>Requires one pointer per node.</li>
+        <li>Cannot directly access the previous node.</li>
+        <li>Memory-efficient compared to a doubly linked list.</li>
+      </ul>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">Why can't we traverse a singly linked list backwards?</span>
+            Because each node stores only the address of the next node, not the previous node.
+          </li>
+          <li>
+            <span class="viva-q">What happens if the head pointer becomes NULL?</span>
+            The linked list becomes empty, and all its nodes become inaccessible through that head pointer.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. DLL -->
+    <section id="s3">
+      <h2>3. Doubly Linked List (DLL)</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        A Doubly Linked List is a linked list in which every node contains three fields: a previous pointer, data, and a next pointer. It supports traversal in both forward and backward directions.
+      </div>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <table>
+        <thead>
+          <tr><th>Operation</th><th>Best</th><th>Average</th><th>Worst</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Traversal</td><td><code>O(n)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+          <tr><td>Search</td><td><code>O(1)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+          <tr><td>Insert at beginning</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Insert at end</td><td><code>O(1)*</code></td><td><code>O(1)*</code></td><td><code>O(1)*</code></td></tr>
+          <tr><td>Delete given node</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Space Complexity:</strong> <code>O(n)</code>, with two pointers per node. <em>*Assuming a tail pointer is maintained.</em></p>
+
+      <h3>Key Comparisons: SLL vs DLL</h3>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>SLL</th><th>DLL</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pointers per node</td><td>1</td><td>2</td></tr>
+          <tr><td>Traversal</td><td>Forward</td><td>Both directions</td></tr>
+          <tr><td>Memory usage</td><td>Less</td><td>More</td></tr>
+          <tr><td>Deletion of given node</td><td>Requires previous node</td><td><code>O(1)</code></td></tr>
+          <tr><td>Implementation</td><td>Simpler</td><td>More complex</td></tr>
+        </tbody>
+      </table>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">Why is deletion easier in a doubly linked list?</span>
+            Because the previous and next pointers are directly available, allowing <code>O(1)</code> deletion of a known node.
+          </li>
+          <li>
+            <span class="viva-q">What is the main disadvantage of a doubly linked list?</span>
+            It requires extra memory for the previous pointer and additional pointer updates during insertion and deletion.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. CLL -->
+    <section id="s4">
+      <h2>4. Circular Linked List (CLL)</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        A Circular Linked List is a linked list in which the last node points back to the first node instead of <code>NULL</code>. It allows continuous traversal from any starting node until we return to the starting point.
+      </div>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <table>
+        <thead>
+          <tr><th>Operation</th><th>Best</th><th>Average</th><th>Worst</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Traversal</td><td><code>O(n)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+          <tr><td>Search</td><td><code>O(1)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+          <tr><td>Insert at beginning</td><td><code>O(1)*</code></td><td><code>O(1)*</code></td><td><code>O(1)*</code></td></tr>
+          <tr><td>Insert at end</td><td><code>O(1)*</code></td><td><code>O(1)*</code></td><td><code>O(1)*</code></td></tr>
+          <tr><td>Delete at beginning</td><td><code>O(1)*</code></td><td><code>O(1)*</code></td><td><code>O(1)*</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Space Complexity:</strong> <code>O(n)</code>. <em>*Assuming a tail pointer is maintained.</em></p>
+
+      <h3>Key Comparisons: Linear vs Circular Linked List</h3>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Linear LL</th><th>Circular LL</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Last node points to</td><td><code>NULL</code></td><td>First node</td></tr>
+          <tr><td>Traversal</td><td>Ends at <code>NULL</code></td><td>Ends on returning to start</td></tr>
+          <tr><td>Starting point</td><td>Head</td><td>Any node</td></tr>
+          <tr><td>Applications</td><td>General lists</td><td>Round-robin scheduling</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Applications</h3>
+      <ul>
+        <li>CPU Round-Robin Scheduling</li>
+        <li>Multiplayer turn-based games</li>
+        <li>Circular playlists</li>
+        <li>Repeated task scheduling</li>
+      </ul>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">How do you identify the end of a circular linked list?</span>
+            Stop when the traversal pointer reaches the starting node again, rather than checking for <code>NULL</code>.
+          </li>
+          <li>
+            <span class="viva-q">Can a circular linked list have only one node?</span>
+            Yes, its single node points to itself.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Must-Remember Viva Facts -->
+    <section id="s5">
+      <h2>Final Unit 1: Must-Remember Viva Facts</h2>
+      <table>
+        <thead>
+          <tr><th>Question</th><th>Answer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Which linked list supports backward traversal?</td><td>Doubly Linked List</td></tr>
+          <tr><td>Which linked list has no NULL at the end?</td><td>Circular Linked List</td></tr>
+          <tr><td>Which linked list uses less pointer memory?</td><td>Singly Linked List</td></tr>
+          <tr><td>Time complexity of accessing an arbitrary node?</td><td><code>O(n)</code></td></tr>
+          <tr><td>Time complexity of insertion at head?</td><td><code>O(1)</code></td></tr>
+          <tr><td>What does the head pointer store?</td><td>Address of the first node</td></tr>
+          <tr><td>What is a node?</td><td>Data + pointer(s)</td></tr>
+          <tr><td>What is a NULL pointer?</td><td>Pointer that references no valid node</td></tr>
+          <tr><td>Which list is useful for round-robin scheduling?</td><td>Circular Linked List</td></tr>
+          <tr><td>Can linked lists support binary search efficiently?</td><td>No, because random access is unavailable</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="pager">
+      <div class="spacer"></div>
+      <a href="unit2.html">Next: Unit 2 →</a>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('theme-toggle');
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark');
+      btn.textContent = '☀️ Light';
+    }
+    btn.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
