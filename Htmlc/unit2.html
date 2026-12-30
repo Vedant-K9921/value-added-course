@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 2: Stack &amp; Queue – DSA Viva Revision</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --muted: #57606a;
+      --border: #d0d7de;
+      --accent: #0284c7;       /* DSA Cyan-Blue */
+      --accent-dark: #0369a1;
+      --accent-soft: #e0f2fe;
+      --code-bg: #1e293b;
+      --code-text: #e2e8f0;
+      --inline-code-bg: #eff1f3;
+      --viva-bg: #fff8e6;
+      --viva-border: #d97706;
+      --tip-bg: #eef6ff;
+      --tip-border: #2563eb;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-dark: #7dd3fc;
+      --accent-soft: #162032;
+      --code-bg: #0b1120;
+      --inline-code-bg: #334155;
+      --viva-bg: #2e2412;
+      --viva-border: #fbbf24;
+      --tip-bg: #172554;
+      --tip-border: #60a5fa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+
+    #theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      z-index: 1000;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Multi-page Top Navigation */
+    .unit-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .unit-nav a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--bg);
+      transition: all 0.15s ease;
+    }
+
+    .unit-nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .unit-nav a.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    body.dark .unit-nav a.active {
+      color: #0f172a;
+    }
+
+    header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .unit-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 2rem;
+      color: var(--accent-dark);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .toc {
+      background: var(--accent-soft);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    body.dark .toc { border-color: #334155; }
+
+    .toc strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--accent-dark);
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .toc-links a {
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .toc-links a:hover { text-decoration: underline; }
+
+    section {
+      margin-bottom: 2.25rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: var(--accent-dark);
+      margin: 0 0 0.75rem;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      margin: 1.25rem 0 0.5rem;
+      color: var(--text);
+    }
+
+    .def-box {
+      background: var(--tip-bg);
+      border-left: 4px solid var(--tip-border);
+      border-radius: 0 6px 6px 0;
+      padding: 0.85rem 1.1rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .def-box strong {
+      color: var(--accent-dark);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: -0.6rem 0 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.2rem;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td { background-color: #fafbfc; }
+    body.dark tr:nth-child(even) td { background-color: #162032; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background-color: var(--inline-code-bg);
+      padding: 0.12em 0.38em;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    .viva-box {
+      background: var(--viva-bg);
+      border-left: 4px solid var(--viva-border);
+      border-radius: 0 6px 6px 0;
+      padding: 0.85rem 1.1rem;
+      margin-top: 1rem;
+    }
+
+    .viva-box > strong {
+      color: #92400e;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    body.dark .viva-box > strong { color: #fcd34d; }
+
+    .viva-box ol {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    .viva-box li { margin-bottom: 0.45rem; }
+    .viva-box li:last-child { margin-bottom: 0; }
+
+    .viva-q { font-weight: 600; display: block; }
+
+    /* Bottom Prev / Next Pagination */
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      gap: 1rem;
+    }
+
+    .pager a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+    }
+
+    .pager a:hover { border-color: var(--accent); }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { border: none; box-shadow: none; padding: 1rem; max-width: 100%; }
+      .toc, .unit-nav, .pager, #theme-toggle { display: none; }
+      section { page-break-inside: avoid; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem; }
+      h1 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <button id="theme-toggle" type="button">🌙 Dark</button>
+
+  <div class="container">
+    <nav class="unit-nav" aria-label="Units">
+      <a href="unit1.html">Unit 1: Linked List</a>
+      <a href="unit2.html" class="active">Unit 2: Stack &amp; Queue</a>
+      <a href="unit3.html">Unit 3</a>
+      <a href="unit4.html">Unit 4</a>
+      <a href="unit5.html">Unit 5</a>
+    </nav>
+
+    <header>
+      <span class="unit-badge">Unit 2 of 5 • Viva Revision</span>
+      <h1>Unit 2: Stack &amp; Queue</h1>
+      <p class="subtitle">Definitions, complexities, formulas, comparisons, and tricky viva questions.</p>
+    </header>
+
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Quick Jump</strong>
+      <div class="toc-links">
+        <a href="#s1">1. Stack Intro</a>
+        <a href="#s2">2. Stack (LL)</a>
+        <a href="#s3">3. Recursion</a>
+        <a href="#s4">4. Queue Intro</a>
+        <a href="#s5">5. Queue (LL)</a>
+        <a href="#s6">6. Circular Queue</a>
+        <a href="#s7">7. Priority Queue</a>
+        <a href="#s8">8. Deque</a>
+        <a href="#s9">Viva Facts</a>
+      </div>
+    </nav>
+
+    <!-- 1. Stack Intro -->
+    <section id="s1">
+      <h2>1. Stack – Introduction</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        A Stack is a linear data structure that follows the <strong>LIFO</strong> (Last In, First Out) principle. Insertion and deletion both take place at one end called the <code>TOP</code>.
+      </div>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <table>
+        <thead>
+          <tr><th>Operation</th><th>Best</th><th>Average</th><th>Worst</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Push</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)*</code></td></tr>
+          <tr><td>Pop</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Peek / Top</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Search</td><td><code>O(1)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Space Complexity:</strong> <code>O(n)</code>. <em>*Dynamic resizing can make push <code>O(n)</code> occasionally in an array-based implementation.</em></p>
+
+      <h3>Key Points</h3>
+      <ul>
+        <li><strong>LIFO</strong> = Last In, First Out.</li>
+        <li><strong>PUSH</strong> = Insert element; <strong>POP</strong> = Remove top element; <strong>PEEK</strong> = View top element without removing it.</li>
+        <li><strong>Stack Overflow</strong> = Pushing into a full fixed-capacity stack.</li>
+        <li><strong>Stack Underflow</strong> = Popping from an empty stack.</li>
+      </ul>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">Can we insert an element in the middle of a stack directly?</span>
+            No, standard stack operations allow insertion and deletion only at the <code>TOP</code>.
+          </li>
+          <li>
+            <span class="viva-q">What is the difference between POP and PEEK?</span>
+            <code>POP</code> removes and returns the top element, whereas <code>PEEK</code> only returns it.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 2. Stack Using Linked List -->
+    <section id="s2">
+      <h2>2. Stack Using Linked List</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        A stack using a linked list stores elements in dynamically allocated nodes, with the <code>TOP</code> pointer pointing to the first node. Insertion and deletion happen at the head, providing <code>O(1)</code> time complexity.
+      </div>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <table>
+        <thead>
+          <tr><th>Operation</th><th>Best</th><th>Average</th><th>Worst</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Push</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Pop</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Peek</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Search</td><td><code>O(1)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Space Complexity:</strong> <code>O(n)</code>.</p>
+
+      <h3>Key Comparison: Array Stack vs Linked List Stack</h3>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Array Stack</th><th>Linked List Stack</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Size</td><td>Fixed or resized</td><td>Dynamic</td></tr>
+          <tr><td>Memory</td><td>Contiguous</td><td>Non-contiguous</td></tr>
+          <tr><td>Push</td><td><code>O(1)</code> amortized</td><td><code>O(1)</code></td></tr>
+          <tr><td>Memory overhead</td><td>Lower</td><td>Extra pointer</td></tr>
+          <tr><td>Overflow</td><td>Capacity limit</td><td>Memory exhaustion</td></tr>
+        </tbody>
+      </table>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">Why do we perform push and pop at the head in a linked-list stack?</span>
+            Because insertion and deletion at the head both take <code>O(1)</code> time.
+          </li>
+          <li>
+            <span class="viva-q">Can stack overflow occur in a linked-list implementation?</span>
+            Yes, when the system cannot allocate additional memory.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. Recursion Using Stack -->
+    <section id="s3">
+      <h2>3. Recursion Using Stack</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        Recursion is a programming technique in which a function calls itself to solve a smaller version of the same problem. Each recursive call creates a stack frame containing local variables, parameters, and the return address, which is removed when the function returns.
+      </div>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <p class="note" style="margin-top: 0;">For a recursive function making one call per level:</p>
+      <table>
+        <thead>
+          <tr><th>Operation</th><th>Best</th><th>Average</th><th>Worst</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Function call overhead</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Factorial execution</td><td><code>O(n)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+          <tr><td>Recursion stack space</td><td><code>O(n)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Key Points</h3>
+      <ul>
+        <li><strong>Base Case:</strong> Stops recursion.</li>
+        <li><strong>Recursive Case:</strong> Calls the function again.</li>
+        <li><strong>Call Stack:</strong> Maintains active function calls.</li>
+        <li><strong>Stack Overflow:</strong> Can occur due to excessive recursion depth.</li>
+      </ul>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">What happens if a recursive function has no base case?</span>
+            It may continue making recursive calls until stack overflow occurs.
+          </li>
+          <li>
+            <span class="viva-q">What is the difference between recursion and iteration?</span>
+            Recursion uses function calls and the call stack, whereas iteration uses loops.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Queue Intro -->
+    <section id="s4">
+      <h2>4. Queue – Introduction</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        A Queue is a linear data structure that follows the <strong>FIFO</strong> (First In, First Out) principle. Insertion takes place at the <code>REAR</code>, and deletion takes place at the <code>FRONT</code>.
+      </div>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <table>
+        <thead>
+          <tr><th>Operation</th><th>Best</th><th>Average</th><th>Worst</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Enqueue</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)*</code></td></tr>
+          <tr><td>Dequeue</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Peek / Front</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Search</td><td><code>O(1)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Space Complexity:</strong> <code>O(n)</code>. <em>*Assuming a linked-list queue or an efficient circular-array implementation.</em></p>
+
+      <h3>Key Points</h3>
+      <ul>
+        <li><strong>FIFO</strong> = First In, First Out.</li>
+        <li><strong>ENQUEUE</strong> = Insert at <code>REAR</code>; <strong>DEQUEUE</strong> = Remove from <code>FRONT</code>.</li>
+        <li><strong>FRONT</strong> = First element; <strong>REAR</strong> = Last element.</li>
+      </ul>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">What is the difference between stack and queue?</span>
+            Stack follows LIFO, whereas queue follows FIFO.
+          </li>
+          <li>
+            <span class="viva-q">Can insertion and deletion happen at the same end in a standard queue?</span>
+            No, insertion happens at <code>REAR</code> and deletion happens at <code>FRONT</code>.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Queue Using Linked List -->
+    <section id="s5">
+      <h2>5. Queue Using Linked List</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        A Queue using a linked list consists of dynamically allocated nodes with <code>FRONT</code> and <code>REAR</code> pointers. Insertion happens at <code>REAR</code> and deletion happens at <code>FRONT</code>, both in <code>O(1)</code> time.
+      </div>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <table>
+        <thead>
+          <tr><th>Operation</th><th>Best</th><th>Average</th><th>Worst</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Enqueue</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Dequeue</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Peek</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Search</td><td><code>O(1)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Space Complexity:</strong> <code>O(n)</code>.</p>
+
+      <h3>Key Points</h3>
+      <ul>
+        <li><code>FRONT</code> points to the first node; <code>REAR</code> points to the last node.</li>
+        <li>Initially, <code>FRONT = REAR = NULL</code>.</li>
+        <li>After deleting the last element, both must become <code>NULL</code>.</li>
+      </ul>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">Why do we maintain two pointers in a linked-list queue?</span>
+            <code>FRONT</code> allows <code>O(1)</code> deletion, while <code>REAR</code> allows <code>O(1)</code> insertion.
+          </li>
+          <li>
+            <span class="viva-q">What happens when the last element is deleted?</span>
+            Both <code>FRONT</code> and <code>REAR</code> must be set to <code>NULL</code>.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. Circular Queue -->
+    <section id="s6">
+      <h2>6. Circular Queue</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        A Circular Queue is a queue in which the last position is logically connected to the first position. It reuses empty spaces created by dequeue operations through circular movement of <code>FRONT</code> and <code>REAR</code>.
+      </div>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <table>
+        <thead>
+          <tr><th>Operation</th><th>Best</th><th>Average</th><th>Worst</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Enqueue</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Dequeue</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Peek</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Space Complexity:</strong> <code>O(n)</code>, where <em>n</em> is the array capacity.</p>
+
+      <h3>Important Formulas</h3>
+      <ul>
+        <li><strong>Next position:</strong> <code>(index + 1) % capacity</code></li>
+        <li><strong>Queue Full:</strong> <code>(rear + 1) % capacity == front</code> (one-slot-empty convention).</li>
+        <li><strong>Queue Empty:</strong> <code>front == -1</code> (common initialization convention).</li>
+      </ul>
+
+      <h3>Key Comparison: Linear Queue vs Circular Queue</h3>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Linear Queue</th><th>Circular Queue</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Space utilization</td><td>May waste space</td><td>Reuses space</td></tr>
+          <tr><td>Rear movement</td><td>Forward only</td><td>Wraps around</td></tr>
+          <tr><td>False overflow</td><td>Possible</td><td>Avoided</td></tr>
+          <tr><td>Efficiency</td><td>Less efficient for repeated operations</td><td>Better space utilization</td></tr>
+        </tbody>
+      </table>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">What is false overflow?</span>
+            It occurs when a linear queue appears full because <code>REAR</code> reaches the last array position despite empty spaces existing at the beginning.
+          </li>
+          <li>
+            <span class="viva-q">Why is modulo (<code>%</code>) used in a circular queue?</span>
+            It ensures the index wraps around to the beginning after reaching the last position.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Priority Queue -->
+    <section id="s7">
+      <h2>7. Priority Queue</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        A Priority Queue is an abstract data structure in which every element has an associated priority. Elements are removed according to priority rather than strictly following insertion order; equal-priority elements are often handled using FIFO.
+      </div>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <p class="note" style="margin-top: 0;">For a binary heap implementation:</p>
+      <table>
+        <thead>
+          <tr><th>Operation</th><th>Best</th><th>Average</th><th>Worst</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Insert</td><td><code>O(1)</code></td><td><code>O(log n)</code></td><td><code>O(log n)</code></td></tr>
+          <tr><td>Extract min/max</td><td><code>O(1)</code></td><td><code>O(log n)</code></td><td><code>O(log n)</code></td></tr>
+          <tr><td>Peek min/max</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Search</td><td><code>O(1)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Space Complexity:</strong> <code>O(n)</code>.</p>
+
+      <h3>Key Points</h3>
+      <ul>
+        <li><strong>Min Priority Queue:</strong> Smallest priority key removed first.</li>
+        <li><strong>Max Priority Queue:</strong> Largest priority key removed first.</li>
+        <li><strong>Common implementation:</strong> Binary Heap.</li>
+      </ul>
+
+      <h3>Key Comparison: Normal Queue vs Priority Queue</h3>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Normal Queue</th><th>Priority Queue</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Removal</td><td>FIFO</td><td>Priority-based</td></tr>
+          <tr><td>Priority</td><td>Not maintained</td><td>Maintained</td></tr>
+          <tr><td>Implementation</td><td>Array / Linked List</td><td>Heap commonly used</td></tr>
+          <tr><td>Main application</td><td>Scheduling</td><td>CPU scheduling, Dijkstra's algorithm</td></tr>
+        </tbody>
+      </table>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">Is a priority queue necessarily FIFO?</span>
+            No, it removes elements based on priority; FIFO may be used to break ties.
+          </li>
+          <li>
+            <span class="viva-q">Which data structure is commonly used to implement a priority queue efficiently?</span>
+            A binary heap, which supports insertion and extraction in <code>O(log n)</code>.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 8. Deque -->
+    <section id="s8">
+      <h2>8. Deque (Double-Ended Queue)</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        A Deque, pronounced "deck", is a double-ended queue that allows insertion and deletion at both <code>FRONT</code> and <code>REAR</code>. It combines the flexibility of stack and queue operations.
+      </div>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <p class="note" style="margin-top: 0;">For a circular-array or doubly linked-list implementation:</p>
+      <table>
+        <thead>
+          <tr><th>Operation</th><th>Best</th><th>Average</th><th>Worst</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Insert front</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Insert rear</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Delete front</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Delete rear</td><td><code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Search</td><td><code>O(1)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Space Complexity:</strong> <code>O(n)</code>.</p>
+
+      <h3>Types of Deque</h3>
+      <ol>
+        <li><strong>Input Restricted Deque:</strong> Insertion allowed at only one end, deletion at both ends.</li>
+        <li><strong>Output Restricted Deque:</strong> Deletion allowed at only one end, insertion at both ends.</li>
+      </ol>
+
+      <h3>Key Comparison: Queue vs Deque</h3>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Queue</th><th>Deque</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Insertion</td><td>Rear only</td><td>Both ends</td></tr>
+          <tr><td>Deletion</td><td>Front only</td><td>Both ends</td></tr>
+          <tr><td>Flexibility</td><td>Limited</td><td>Higher</td></tr>
+          <tr><td>Applications</td><td>BFS, scheduling</td><td>Sliding window, palindrome checking</td></tr>
+        </tbody>
+      </table>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">Can a deque work as both a stack and a queue?</span>
+            Yes, it supports both LIFO and FIFO behavior through appropriate insertion and deletion operations.
+          </li>
+          <li>
+            <span class="viva-q">What is the difference between input-restricted and output-restricted deque?</span>
+            Input-restricted allows insertion at one end only, whereas output-restricted allows deletion at one end only.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 9. Must-Remember Viva Facts -->
+    <section id="s9">
+      <h2>Final Unit 2: Must-Remember Viva Facts</h2>
+      <table>
+        <thead>
+          <tr><th>Question</th><th>Answer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Stack principle?</td><td>LIFO</td></tr>
+          <tr><td>Queue principle?</td><td>FIFO</td></tr>
+          <tr><td>Stack insertion operation?</td><td><code>PUSH</code></td></tr>
+          <tr><td>Stack deletion operation?</td><td><code>POP</code></td></tr>
+          <tr><td>Queue insertion operation?</td><td><code>ENQUEUE</code></td></tr>
+          <tr><td>Queue deletion operation?</td><td><code>DEQUEUE</code></td></tr>
+          <tr><td>Which pointer is used for stack operations?</td><td><code>TOP</code></td></tr>
+          <tr><td>Which pointers are used in a queue?</td><td><code>FRONT</code> and <code>REAR</code></td></tr>
+          <tr><td>Which structure is used in recursion?</td><td>Call Stack</td></tr>
+          <tr><td>Which structure is used in BFS?</td><td>Queue</td></tr>
+          <tr><td>Which structure is used in iterative DFS?</td><td>Stack</td></tr>
+          <tr><td>Which structure is used in Dijkstra's algorithm?</td><td>Priority Queue</td></tr>
+          <tr><td>Which queue supports insertion/deletion at both ends?</td><td>Deque</td></tr>
+          <tr><td>Which queue avoids false overflow?</td><td>Circular Queue</td></tr>
+          <tr><td>Common priority queue implementation?</td><td>Binary Heap</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="pager">
+      <a href="unit1.html">← Previous: Unit 1</a>
+      <a href="unit3.html">Next: Unit 3 →</a>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('theme-toggle');
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark');
+      btn.textContent = '☀️ Light';
+    }
+    btn.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
