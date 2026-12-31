@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Data Analysis – Quick Revision Notes</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --muted: #57606a;
+      --border: #d0d7de;
+      --accent: #0284c7;       /* Data Sky Blue */
+      --accent-dark: #0369a1;
+      --accent-soft: #e0f2fe;
+      --code-bg: #1e293b;
+      --code-text: #e2e8f0;
+      --inline-code-bg: #eff1f3;
+      --output-bg: #f1f5f9;
+      --output-border: #94a3b8;
+      --trap-bg: #fff8e6;
+      --trap-border: #d97706;
+      --chart-grid: #cbd5e1;
+      --chart-axis: #475569;
+      --chart-card: #f8fafc;
+    }
+
+    /* High-contrast Dark Mode */
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-dark: #7dd3fc;
+      --accent-soft: #162032;
+      --code-bg: #0b1120;
+      --inline-code-bg: #334155;
+      --output-bg: #0f172a;
+      --output-border: #475569;
+      --trap-bg: #2e2412;
+      --trap-border: #fbbf24;
+      --chart-grid: #334155;
+      --chart-axis: #94a3b8;
+      --chart-card: #162032;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    #theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      z-index: 1000;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2rem;
+      color: var(--accent-dark);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .toc {
+      background: var(--accent-soft);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    body.dark .toc {
+      border-color: #334155;
+    }
+
+    .toc strong {
+      display: block;
+      margin-bottom: 0.4rem;
+      color: var(--accent-dark);
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .toc-links a {
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .toc-links a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      margin-bottom: 2.25rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      color: var(--accent-dark);
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin: 1.35rem 0 0.5rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    p {
+      margin: 0.4rem 0 0.75rem;
+    }
+
+    ul, ol {
+      margin: 0.4rem 0 0.9rem;
+      padding-left: 1.4rem;
+    }
+
+    li {
+      margin-bottom: 0.28rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.25rem;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #fafbfc;
+    }
+
+    body.dark tr:nth-child(even) td {
+      background-color: #162032;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background-color: var(--inline-code-bg);
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    pre {
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      padding: 0.95rem 1.15rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 0.5rem 0 0.75rem;
+      font-size: 0.89rem;
+      line-height: 1.5;
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    pre.output {
+      background-color: var(--output-bg);
+      color: var(--text);
+      border-left: 4px solid var(--output-border);
+      border-radius: 0 6px 6px 0;
+      padding: 0.65rem 1rem;
+      margin-top: -0.25rem;
+      margin-bottom: 1rem;
+      font-size: 0.86rem;
+    }
+
+    .trap-box {
+      background: var(--trap-bg);
+      border-left: 4px solid var(--trap-border);
+      border-radius: 0 6px 6px 0;
+      padding: 0.75rem 1.05rem;
+      margin: 0.85rem 0 0.75rem;
+    }
+
+    .trap-box strong {
+      color: #92400e;
+    }
+
+    body.dark .trap-box strong {
+      color: #fcd34d;
+    }
+
+    /* Visual Chart Demo Layout */
+    .chart-split {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1rem;
+      align-items: stretch;
+      margin: 0.5rem 0 1.25rem;
+    }
+
+    .chart-split pre {
+      margin: 0;
+      height: 100%;
+    }
+
+    .chart-card {
+      background: var(--chart-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .chart-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+
+    /* 1. Line Chart */
+    .line-chart {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-left: 2px solid var(--chart-axis);
+      border-bottom: 2px solid var(--chart-axis);
+      background: linear-gradient(
+        to bottom,
+        transparent 24%, var(--chart-grid) 25%, transparent 26%,
+        transparent 49%, var(--chart-grid) 50%, transparent 51%,
+        transparent 74%, var(--chart-grid) 75%, transparent 76%
+      );
+    }
+
+    .line-chart svg {
+      width: 100%;
+      height: 140px;
+    }
+
+    /* 2. Bar Chart */
+    .bars {
+      height: 150px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      border-left: 2px solid var(--chart-axis);
+      border-bottom: 2px solid var(--chart-axis);
+      padding: 0 0.5rem;
+    }
+
+    .bar {
+      width: 34px;
+      border-radius: 5px 5px 0 0;
+    }
+
+    .red { background: #ef4444; }
+    .blue { background: #3b82f6; }
+    .green { background: #22c55e; }
+    .orange { background: #f97316; }
+
+    .labels {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 0.45rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 0 0.5rem;
+    }
+
+    /* Horizontal Bar Chart */
+    .hbars {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      border-left: 2px solid var(--chart-axis);
+      border-bottom: 2px solid var(--chart-axis);
+      padding: 0.5rem 0.5rem 0.5rem 0;
+    }
+
+    .hbar-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .hbar-row span {
+      width: 1.2rem;
+      text-align: right;
+    }
+
+    .hbar {
+      height: 22px;
+      border-radius: 0 5px 5px 0;
+    }
+
+    /* 3. Pie Chart */
+    .pie {
+      width: 145px;
+      height: 145px;
+      margin: 0.25rem auto 0.65rem;
+      border-radius: 50%;
+      background: conic-gradient(
+        #ef4444 0% 40%,
+        #3b82f6 40% 70%,
+        #22c55e 70% 90%,
+        #f97316 90% 100%
+      );
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem 0.85rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* 4. Scatter Plot */
+    .dots {
+      height: 150px;
+      position: relative;
+      background:
+        linear-gradient(to right, var(--chart-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--chart-grid) 1px, transparent 1px);
+      background-size: 25% 25%;
+      border-left: 2px solid var(--chart-axis);
+      border-bottom: 2px solid var(--chart-axis);
+    }
+
+    .dot {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #a855f7;
+      border-radius: 50%;
+      transform: translate(-50%, 50%);
+    }
+
+    /* 5. Histogram */
+    .histogram {
+      height: 150px;
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      border-left: 2px solid var(--chart-axis);
+      border-bottom: 2px solid var(--chart-axis);
+      padding: 0 0.25rem;
+    }
+
+    .histogram div {
+      flex: 1;
+      background: #f97316;
+      border: 1px solid #c2410c;
+      border-bottom: none;
+    }
+
+    .order-banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1.15rem;
+      margin-top: 1.25rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .order-banner strong {
+      color: var(--accent-dark);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .container {
+        border: none;
+        box-shadow: none;
+        padding: 1rem;
+        max-width: 100%;
+      }
+      .toc, #theme-toggle {
+        display: none;
+      }
+      pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      section {
+        page-break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .chart-split {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 1.25rem;
+      }
+      h1 {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button id="theme-toggle" type="button">🌙 Dark</button>
+
+  <div class="container">
+    <header>
+      <h1>Python Data Analysis – Quick Revision Notes</h1>
+      <p class="subtitle">Covers <strong>NumPy</strong> (arrays &amp; numerical ops), <strong>Pandas</strong> (tabular manipulation), and <strong>Matplotlib</strong> (visualizations &amp; chart previews).</p>
+    </header>
+
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Quick Jump</strong>
+      <div class="toc-links">
+        <a href="#s1">1. NumPy</a>
+        <a href="#s2">2. Pandas</a>
+        <a href="#s3">3. Matplotlib &amp; Visual Charts</a>
+        <a href="#s4">4. Important Differences</a>
+        <a href="#s5">5. Quick Syntax Cheat Sheet</a>
+      </div>
+    </nav>
+
+    <!-- 1. NumPy -->
+    <section id="s1">
+      <h2>1. NumPy</h2>
+      <p><strong>Purpose:</strong> Numerical calculations, multidimensional arrays, and mathematical operations.</p>
+      <pre><code># Install &amp; Import
+pip install numpy
+import numpy as np</code></pre>
+
+      <h3>1.1 Array Creation</h3>
+      <table>
+        <thead>
+          <tr><th>Function</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>np.array()</code></td><td>Create an array</td></tr>
+          <tr><td><code>np.zeros()</code></td><td>Create an array filled with zeros</td></tr>
+          <tr><td><code>np.ones()</code></td><td>Create an array filled with ones</td></tr>
+          <tr><td><code>np.arange()</code></td><td>Create a sequence</td></tr>
+          <tr><td><code>np.linspace()</code></td><td>Create evenly spaced values</td></tr>
+          <tr><td><code>np.eye()</code></td><td>Create an identity matrix</td></tr>
+          <tr><td><code>np.full()</code></td><td>Create an array with a fixed value</td></tr>
+        </tbody>
+      </table>
+
+      <pre><code>import numpy as np
+
+a = np.array([10, 20, 30])
+b = np.zeros((2, 3))
+c = np.ones((2, 2))
+d = np.arange(1, 10, 2)
+e = np.linspace(0, 10, 5)
+f = np.eye(3)
+g = np.full((2, 2), 7)
+
+print(a)
+print(b)
+print(d)
+print(e)</code></pre>
+      <pre class="output"><code>[10 20 30]
+
+[[0. 0. 0.]
+ [0. 0. 0.]]
+
+[1 3 5 7 9]
+
+[ 0.   2.5  5.   7.5 10. ]</code></pre>
+
+      <h3>1.2 Array Attributes</h3>
+      <table>
+        <thead>
+          <tr><th>Attribute</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ndim</code></td><td>Number of dimensions</td></tr>
+          <tr><td><code>shape</code></td><td>Array dimensions</td></tr>
+          <tr><td><code>size</code></td><td>Total number of elements</td></tr>
+          <tr><td><code>dtype</code></td><td>Data type</td></tr>
+          <tr><td><code>itemsize</code></td><td>Memory used by one element in bytes</td></tr>
+          <tr><td><code>nbytes</code></td><td>Total array memory in bytes</td></tr>
+          <tr><td><code>T</code></td><td>Transpose</td></tr>
+          <tr><td><code>real</code> / <code>imag</code></td><td>Real / Imaginary component</td></tr>
+          <tr><td><code>strides</code></td><td>Bytes to move between elements along each axis</td></tr>
+          <tr><td><code>flags</code></td><td>Memory layout information</td></tr>
+          <tr><td><code>base</code></td><td>Parent array, if this is a view</td></tr>
+        </tbody>
+      </table>
+
+      <pre><code>a = np.array([[10, 20], [30, 40]])
+print(a.ndim, a.shape, a.size, a.dtype)
+print(a.T)</code></pre>
+      <pre class="output"><code>2 (2, 2) 4 int64
+[[10 30]
+ [20 40]]</code></pre>
+
+      <h3>1.3 Array Indexing and Slicing</h3>
+      <pre><code>a = np.array([10, 20, 30, 40, 50])
+
+print(a[0])       # First element
+print(a[-1])      # Last element
+print(a[1:4])     # Elements from index 1 to 3
+print(a[::2])     # Every second element</code></pre>
+      <pre class="output"><code>10
+50
+[20 30 40]
+[10 30 50]</code></pre>
+
+      <h3>1.4 Mathematical Operations</h3>
+      <table>
+        <thead>
+          <tr><th>Function</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>np.add()</code> / <code>np.subtract()</code></td><td>Addition / Subtraction</td></tr>
+          <tr><td><code>np.multiply()</code> / <code>np.divide()</code></td><td>Multiplication / Division</td></tr>
+          <tr><td><code>np.sqrt()</code> / <code>np.exp()</code></td><td>Square root / Exponential</td></tr>
+          <tr><td><code>np.power()</code></td><td>Power</td></tr>
+          <tr><td><code>np.abs()</code> / <code>np.round()</code></td><td>Absolute value / Rounding</td></tr>
+        </tbody>
+      </table>
+
+      <pre><code>a = np.array([10, 20, 30])
+b = np.array([2, 4, 5])
+
+print(a + b)
+print(a * b)
+print(np.sqrt(a))
+print(np.power(a, 2))</code></pre>
+      <pre class="output"><code>[12 24 35]
+[ 20  80 150]
+[3.16227766 4.47213595 5.47722558]
+[100 400 900]</code></pre>
+
+      <h3>1.5 Statistical Functions</h3>
+      <table>
+        <thead>
+          <tr><th>Function</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>np.mean()</code> / <code>np.median()</code></td><td>Average / Middle value</td></tr>
+          <tr><td><code>np.sum()</code></td><td>Sum</td></tr>
+          <tr><td><code>np.min()</code> / <code>np.max()</code></td><td>Minimum / Maximum</td></tr>
+          <tr><td><code>np.std()</code> / <code>np.var()</code></td><td>Standard deviation / Variance</td></tr>
+          <tr><td><code>np.argmax()</code> / <code>np.argmin()</code></td><td>Index of maximum / minimum</td></tr>
+        </tbody>
+      </table>
+
+      <pre><code>a = np.array([10, 20, 30, 40, 50])
+print(np.mean(a), np.median(a), np.sum(a), np.max(a), np.min(a))</code></pre>
+      <pre class="output"><code>30.0 30.0 150 50 10</code></pre>
+
+      <h3>1.6 Array Manipulation</h3>
+      <table>
+        <thead>
+          <tr><th>Function</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>reshape()</code></td><td>Change shape</td></tr>
+          <tr><td><code>flatten()</code></td><td>Flatten into a copy</td></tr>
+          <tr><td><code>ravel()</code></td><td>Flatten, usually as a view</td></tr>
+          <tr><td><code>transpose()</code></td><td>Transpose array</td></tr>
+          <tr><td><code>concatenate()</code></td><td>Join arrays</td></tr>
+          <tr><td><code>vstack()</code> / <code>hstack()</code></td><td>Stack vertically / horizontally</td></tr>
+          <tr><td><code>split()</code></td><td>Split an array</td></tr>
+          <tr><td><code>sort()</code> / <code>unique()</code></td><td>Sort values / Get unique values</td></tr>
+        </tbody>
+      </table>
+
+      <pre><code>a = np.array([1, 2, 3, 4, 5, 6])
+print(a.reshape(2, 3))
+print(a.flatten())
+print(np.sort([5, 2, 8, 1]))
+print(np.unique([1, 2, 2, 3]))</code></pre>
+      <pre class="output"><code>[[1 2 3]
+ [4 5 6]]
+[1 2 3 4 5 6]
+[1 2 5 8]
+[1 2 3]</code></pre>
+
+      <h3>1.7 Linear Algebra</h3>
+      <table>
+        <thead>
+          <tr><th>Function</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>np.dot()</code> / <code>np.matmul()</code></td><td>Dot product / Matrix multiplication</td></tr>
+          <tr><td><code>np.linalg.inv()</code></td><td>Matrix inverse</td></tr>
+          <tr><td><code>np.linalg.det()</code></td><td>Determinant</td></tr>
+          <tr><td><code>np.linalg.eig()</code></td><td>Eigenvalues and eigenvectors</td></tr>
+          <tr><td><code>np.linalg.solve()</code></td><td>Solve linear equations</td></tr>
+        </tbody>
+      </table>
+
+      <pre><code>a = np.array([[1, 2], [3, 4]])
+b = np.array([[5, 6], [7, 8]])
+
+print(np.dot(a, b))
+print(np.linalg.det(a))</code></pre>
+      <pre class="output"><code>[[19 22]
+ [43 50]]
+-2.0000000000000004</code></pre>
+
+      <h3>1.8 Random Numbers</h3>
+      <pre><code>print(np.random.rand(3))             # Random floats
+print(np.random.randint(1, 10, 5))   # Random integers
+print(np.random.choice([10, 20, 30]))
+
+# Modern recommended API
+rng = np.random.default_rng(42)
+print(rng.integers(1, 10, size=5))</code></pre>
+    </section>
+
+    <!-- 2. Pandas -->
+    <section id="s2">
+      <h2>2. Pandas</h2>
+      <p><strong>Purpose:</strong> Data analysis, data cleaning, filtering, and handling tabular data.</p>
+      <pre><code># Install &amp; Import
+pip install pandas
+import pandas as pd</code></pre>
+
+      <h3>2.1 Series and DataFrame</h3>
+      <table>
+        <thead>
+          <tr><th>Concept</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Series</strong></td><td>One-dimensional labeled data</td></tr>
+          <tr><td><strong>DataFrame</strong></td><td>Two-dimensional tabular data</td></tr>
+        </tbody>
+      </table>
+
+      <pre><code># Series
+s = pd.Series([10, 20, 30])
+
+# DataFrame
+df = pd.DataFrame({
+    "Name": ["John", "Alice", "Bob"],
+    "Age": [25, 30, 28],
+    "Salary": [30000, 50000, 40000]
+})</code></pre>
+
+      <h3>2.2 Reading and Writing Files</h3>
+      <table>
+        <thead>
+          <tr><th>Function</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>pd.read_csv()</code> / <code>df.to_csv()</code></td><td>Read / Save CSV</td></tr>
+          <tr><td><code>pd.read_excel()</code> / <code>df.to_excel()</code></td><td>Read / Save Excel</td></tr>
+          <tr><td><code>pd.read_json()</code> / <code>df.to_json()</code></td><td>Read / Save JSON</td></tr>
+        </tbody>
+      </table>
+      <pre><code>df = pd.read_csv("data.csv")
+df.to_csv("output.csv", index=False)</code></pre>
+
+      <h3>2.3 Viewing Data</h3>
+      <table>
+        <thead>
+          <tr><th>Function / Attribute</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>head()</code> / <code>tail()</code></td><td>First / Last 5 rows by default</td></tr>
+          <tr><td><code>info()</code></td><td>Data types and non-null counts</td></tr>
+          <tr><td><code>describe()</code></td><td>Statistical summary</td></tr>
+          <tr><td><code>shape</code></td><td>Rows and columns</td></tr>
+          <tr><td><code>columns</code> / <code>index</code></td><td>Column names / Row index</td></tr>
+          <tr><td><code>dtypes</code></td><td>Data types</td></tr>
+        </tbody>
+      </table>
+
+      <h3>2.4 Selecting Data</h3>
+      <pre><code>df["Name"]                         # Single column
+df[["Name", "Salary"]]             # Multiple columns
+df.loc[0]                          # Row by label
+df.iloc[0]                         # Row by integer position
+df[df["Age"] > 25]                 # Conditional filter
+df.loc[0:1, ["Name", "Age"]]       # Specific rows &amp; columns</code></pre>
+
+      <table>
+        <thead>
+          <tr><th><code>loc</code></th><th><code>iloc</code></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Label-based selection</td><td>Position-based selection</td></tr>
+          <tr><td>Uses row/column labels</td><td>Uses integer positions</td></tr>
+          <tr><td>Slice endpoint is <strong>included</strong></td><td>Slice endpoint is <strong>excluded</strong></td></tr>
+        </tbody>
+      </table>
+
+      <h3>2.5 Adding &amp; Modifying Columns</h3>
+      <pre><code>df["Bonus"] = 5000
+df["Total"] = df["Salary"] + df["Bonus"]
+df["Age"] = df["Age"] + 1</code></pre>
+
+      <h3>2.6 Deleting Rows and Columns</h3>
+      <pre><code>df.drop("Bonus", axis=1, inplace=True)  # Delete a column
+df.drop(0, axis=0, inplace=True)        # Delete a row</code></pre>
+      <div class="trap-box">
+        <strong>Remember:</strong> <code>axis=0</code> means rows; <code>axis=1</code> means columns; <code>inplace=True</code> modifies the existing DataFrame.
+      </div>
+
+      <h3>2.7 Handling Missing Values</h3>
+      <table>
+        <thead>
+          <tr><th>Function</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>isna()</code> / <code>isnull()</code></td><td>Detect missing values</td></tr>
+          <tr><td><code>notna()</code></td><td>Detect non-missing values</td></tr>
+          <tr><td><code>fillna()</code></td><td>Replace missing values</td></tr>
+          <tr><td><code>dropna()</code></td><td>Remove missing values</td></tr>
+        </tbody>
+      </table>
+      <pre><code>df = pd.DataFrame({"Name": ["John", "Alice", "Bob"], "Age": [25, None, 30]})
+print(df.isna())
+df["Age"] = df["Age"].fillna(df["Age"].mean())</code></pre>
+
+      <h3>2.8 Sorting &amp; 2.9 Ranking</h3>
+      <pre><code>df.sort_values("Age", ascending=True)   # Sort ascending
+df.sort_values("Age", ascending=False)  # Sort descending
+df.sort_index()                         # Sort by index
+
+# Ranking
+df = pd.DataFrame({"Name": ["A", "B", "C"], "Marks": [80, 95, 70]})
+df["Rank"] = df["Marks"].rank(ascending=False)
+print(df)</code></pre>
+      <pre class="output"><code>  Name  Marks  Rank
+0    A     80   2.0
+1    B     95   1.0
+2    C     70   3.0</code></pre>
+
+      <h3>2.10 Grouping and Aggregation</h3>
+      <p><strong>Key functions:</strong> <code>groupby()</code>, <code>sum()</code>, <code>mean()</code>, <code>count()</code>, <code>min()</code>, <code>max()</code>, <code>agg()</code>.</p>
+      <pre><code>df = pd.DataFrame({
+    "Department": ["IT", "HR", "IT", "HR"],
+    "Salary": [40000, 30000, 50000, 35000]
+})
+print(df.groupby("Department")["Salary"].mean())</code></pre>
+      <pre class="output"><code>Department
+HR    32500.0
+IT    45000.0
+Name: Salary, dtype: float64</code></pre>
+
+      <h3>2.11 Merging and Joining</h3>
+      <table>
+        <thead>
+          <tr><th>Function</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>pd.concat()</code></td><td>Combine DataFrames</td></tr>
+          <tr><td><code>pd.merge()</code></td><td>Merge based on common columns</td></tr>
+          <tr><td><code>df.join()</code></td><td>Join based on index by default</td></tr>
+        </tbody>
+      </table>
+      <pre><code>df1 = pd.DataFrame({"ID": [1, 2], "Name": ["John", "Alice"]})
+df2 = pd.DataFrame({"ID": [1, 2], "Salary": [30000, 40000]})
+print(pd.merge(df1, df2, on="ID"))</code></pre>
+      <pre class="output"><code>   ID   Name  Salary
+0   1   John   30000
+1   2  Alice   40000</code></pre>
+
+      <h3>2.12 Data Alignment</h3>
+      <p>Pandas automatically aligns data using index labels during operations.</p>
+      <pre><code>a = pd.Series([10, 20], index=["A", "B"])
+b = pd.Series([30, 40], index=["B", "C"])
+
+print(a + b)
+print(a.add(b, fill_value=0))</code></pre>
+      <pre class="output"><code>A     NaN
+B    50.0
+C     NaN
+dtype: float64
+
+A    10.0
+B    50.0
+C    40.0
+dtype: float64</code></pre>
+    </section>
+
+    <!-- 3. Matplotlib with Integrated HTML/CSS Visual Charts -->
+    <section id="s3">
+      <h2>3. Matplotlib &amp; Visual Chart Reference</h2>
+      <p><strong>Purpose:</strong> Visualize data using charts and graphs.</p>
+      <pre><code># Install &amp; Import
+pip install matplotlib
+import matplotlib.pyplot as plt</code></pre>
+
+      <h3>3.1 Common Functions</h3>
+      <table>
+        <thead>
+          <tr><th>Function</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>plt.figure()</code> / <code>plt.subplots()</code></td><td>Create a figure / figure and axes</td></tr>
+          <tr><td><code>plt.plot()</code></td><td>Line chart</td></tr>
+          <tr><td><code>plt.bar()</code> / <code>plt.barh()</code></td><td>Vertical / Horizontal bar chart</td></tr>
+          <tr><td><code>plt.scatter()</code> / <code>plt.pie()</code> / <code>plt.hist()</code></td><td>Scatter plot / Pie chart / Histogram</td></tr>
+          <tr><td><code>plt.title()</code> / <code>plt.xlabel()</code> / <code>plt.ylabel()</code></td><td>Title and axis labels</td></tr>
+          <tr><td><code>plt.legend()</code> / <code>plt.grid()</code></td><td>Show legend / grid</td></tr>
+          <tr><td><code>plt.xlim()</code> / <code>plt.ylim()</code></td><td>Set X / Y axis limits</td></tr>
+          <tr><td><code>plt.xticks()</code> / <code>plt.yticks()</code></td><td>Set X / Y axis ticks</td></tr>
+          <tr><td><code>plt.annotate()</code></td><td>Add annotation</td></tr>
+          <tr><td><code>plt.savefig()</code> / <code>plt.show()</code> / <code>plt.close()</code></td><td>Save / Display / Close figure</td></tr>
+          <tr><td><code>plt.tight_layout()</code></td><td>Adjust spacing</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3.2 Line Chart</h3>
+      <p><strong>Purpose:</strong> Display trends over time or continuous data.</p>
+      <div class="chart-split">
+        <pre><code>x = [1, 2, 3, 4, 5]
+y = [10, 20, 15, 30, 25]
+
+plt.plot(x, y, color="blue", marker="o", linestyle="-")
+plt.title("Line Chart")
+plt.xlabel("X Values")
+plt.ylabel("Y Values")
+plt.grid(True)
+plt.show()</code></pre>
+        <div class="chart-card">
+          <div class="chart-title">Line Chart Preview</div>
+          <div class="line-chart">
+            <svg viewBox="0 0 300 140">
+              <polyline points="20,115 85,75 150,95 215,35 280,55"
+                fill="none" stroke="#3b82f6" stroke-width="3.5" />
+              <circle cx="20" cy="115" r="5" fill="#3b82f6" />
+              <circle cx="85" cy="75" r="5" fill="#3b82f6" />
+              <circle cx="150" cy="95" r="5" fill="#3b82f6" />
+              <circle cx="215" cy="35" r="5" fill="#3b82f6" />
+              <circle cx="280" cy="55" r="5" fill="#3b82f6" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <h3>3.3 Bar Chart (Vertical &amp; Horizontal)</h3>
+      <p><strong>Purpose:</strong> Compare different categories.</p>
+      <div class="chart-split">
+        <pre><code>products = ["A", "B", "C", "D"]
+sales = [100, 150, 80, 120]
+colors = ["red", "blue", "green", "orange"]
+
+# Vertical bar chart
+plt.bar(products, sales, color=colors)
+plt.title("Product Sales")
+plt.xlabel("Products")
+plt.ylabel("Sales")
+plt.show()
+
+# Horizontal bar chart
+plt.barh(products, sales, color=colors)
+plt.show()</code></pre>
+        <div class="chart-card">
+          <div class="chart-title">Vertical Bar Chart</div>
+          <div class="bars">
+            <div class="bar red" style="height:60%"></div>
+            <div class="bar blue" style="height:90%"></div>
+            <div class="bar green" style="height:45%"></div>
+            <div class="bar orange" style="height:75%"></div>
+          </div>
+          <div class="labels">
+            <span>A</span><span>B</span><span>C</span><span>D</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-card" style="margin-bottom: 1.25rem;">
+        <div class="chart-title">Horizontal Bar Chart (<code>plt.barh</code>)</div>
+        <div class="hbars">
+          <div class="hbar-row"><span>A</span><div class="hbar red" style="width:60%"></div></div>
+          <div class="hbar-row"><span>B</span><div class="hbar blue" style="width:90%"></div></div>
+          <div class="hbar-row"><span>C</span><div class="hbar green" style="width:45%"></div></div>
+          <div class="hbar-row"><span>D</span><div class="hbar orange" style="width:75%"></div></div>
+        </div>
+      </div>
+
+      <h3>3.4 Pie Chart</h3>
+      <p><strong>Purpose:</strong> Display proportions or percentages.</p>
+      <div class="chart-split">
+        <pre><code>values = [40, 30, 20, 10]
+labels = ["A", "B", "C", "D"]
+
+plt.pie(
+    values,
+    labels=labels,
+    autopct="%1.1f%%",
+    colors=["red", "blue", "green", "orange"]
+)
+plt.title("Market Share")
+plt.show()</code></pre>
+        <div class="chart-card">
+          <div class="chart-title">Pie Chart Preview</div>
+          <div class="pie"></div>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch red"></span>A (40%)</span>
+            <span class="legend-item"><span class="swatch blue"></span>B (30%)</span>
+            <span class="legend-item"><span class="swatch green"></span>C (20%)</span>
+            <span class="legend-item"><span class="swatch orange"></span>D (10%)</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>3.5 Scatter Plot</h3>
+      <p><strong>Purpose:</strong> Display relationships between two numerical variables.</p>
+      <div class="chart-split">
+        <pre><code>x = [1, 2, 3, 4, 5]
+y = [10, 20, 15, 30, 25]
+
+plt.scatter(x, y, color="purple", s=100)
+plt.title("Scatter Plot")
+plt.xlabel("X")
+plt.ylabel("Y")
+plt.show()</code></pre>
+        <div class="chart-card">
+          <div class="chart-title">Scatter Plot Preview</div>
+          <div class="dots">
+            <span class="dot" style="left:15%;bottom:18%"></span>
+            <span class="dot" style="left:33%;bottom:48%"></span>
+            <span class="dot" style="left:52%;bottom:34%"></span>
+            <span class="dot" style="left:70%;bottom:82%"></span>
+            <span class="dot" style="left:88%;bottom:65%"></span>
+          </div>
+        </div>
+      </div>
+
+      <h3>3.6 Histogram</h3>
+      <p><strong>Purpose:</strong> Display the frequency distribution of numerical data.</p>
+      <div class="chart-split">
+        <pre><code>marks = [40, 50, 55, 60, 65, 70, 75, 80, 85, 90]
+
+plt.hist(marks, bins=5, color="orange", edgecolor="black")
+plt.title("Marks Distribution")
+plt.xlabel("Marks")
+plt.ylabel("Frequency")
+plt.show()</code></pre>
+        <div class="chart-card">
+          <div class="chart-title">Histogram Preview</div>
+          <div class="histogram">
+            <div style="height:30%"></div>
+            <div style="height:55%"></div>
+            <div style="height:90%"></div>
+            <div style="height:70%"></div>
+            <div style="height:40%"></div>
+            <div style="height:20%"></div>
+          </div>
+        </div>
+      </div>
+
+      <h3>3.7 Multiple Lines with Different Colors</h3>
+      <div class="chart-split">
+        <pre><code>x = [1, 2, 3, 4]
+
+plt.plot(x, [10, 20, 15, 30], color="red", label="Sales")
+plt.plot(x, [15, 10, 25, 20], color="blue", label="Profit")
+plt.plot(x, [5, 15, 20, 25], color="green", label="Growth")
+
+plt.legend()
+plt.show()</code></pre>
+        <div class="chart-card">
+          <div class="chart-title">Multi-Line Preview</div>
+          <div class="line-chart">
+            <svg viewBox="0 0 300 140">
+              <polyline points="20,105 110,65 200,85 280,25" fill="none" stroke="#ef4444" stroke-width="3" />
+              <polyline points="20,85 110,105 200,45 280,65" fill="none" stroke="#3b82f6" stroke-width="3" />
+              <polyline points="20,125 110,85 200,65 280,45" fill="none" stroke="#22c55e" stroke-width="3" />
+            </svg>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch red"></span>Sales</span>
+            <span class="legend-item"><span class="swatch blue"></span>Profit</span>
+            <span class="legend-item"><span class="swatch green"></span>Growth</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>3.8 Color Formats &amp; 3.9 Plot Styling Parameters</h3>
+      <table>
+        <thead>
+          <tr><th>Color Format</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Color name</td><td><code>"red"</code></td></tr>
+          <tr><td>Short name</td><td><code>"r"</code></td></tr>
+          <tr><td>Hex</td><td><code>"#FF5733"</code></td></tr>
+          <tr><td>RGB / RGBA</td><td><code>(1, 0, 0)</code> / <code>(1, 0, 0, 0.5)</code></td></tr>
+          <tr><td>Colormap</td><td><code>"viridis"</code></td></tr>
+        </tbody>
+      </table>
+
+      <table>
+        <thead>
+          <tr><th>Parameter</th><th>Purpose</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>color</code></td><td>Set color</td><td><code>color="red"</code></td></tr>
+          <tr><td><code>marker</code></td><td>Set point marker</td><td><code>marker="o"</code></td></tr>
+          <tr><td><code>linestyle</code></td><td>Set line style</td><td><code>linestyle="--"</code></td></tr>
+          <tr><td><code>linewidth</code></td><td>Set line width</td><td><code>linewidth=2</code></td></tr>
+          <tr><td><code>markersize</code></td><td>Set marker size</td><td><code>markersize=8</code></td></tr>
+          <tr><td><code>alpha</code></td><td>Set transparency</td><td><code>alpha=0.5</code></td></tr>
+          <tr><td><code>label</code></td><td>Set legend label</td><td><code>label="Sales"</code></td></tr>
+          <tr><td><code>cmap</code></td><td>Set color map</td><td><code>cmap="viridis"</code></td></tr>
+          <tr><td><code>edgecolor</code></td><td>Set border color</td><td><code>edgecolor="black"</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. Most Important Differences -->
+    <section id="s4">
+      <h2>4. Most Important Differences</h2>
+
+      <h3>NumPy vs Pandas</h3>
+      <table>
+        <thead>
+          <tr><th>NumPy</th><th>Pandas</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Numerical computing</td><td>Data analysis</td></tr>
+          <tr><td>Uses <code>ndarray</code></td><td>Uses <code>Series</code> and <code>DataFrame</code></td></tr>
+          <tr><td>Best for mathematical arrays</td><td>Best for tabular data</td></tr>
+          <tr><td>Supports multidimensional arrays</td><td>Supports labeled rows and columns</td></tr>
+          <tr><td><code>np.array()</code></td><td><code>pd.DataFrame()</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Pandas vs Matplotlib</h3>
+      <table>
+        <thead>
+          <tr><th>Pandas</th><th>Matplotlib</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Data manipulation</td><td>Data visualization</td></tr>
+          <tr><td>Cleans data</td><td>Creates charts</td></tr>
+          <tr><td>Filters rows and columns</td><td>Displays trends and comparisons</td></tr>
+          <tr><td><code>read_csv()</code></td><td><code>plot()</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Matplotlib Chart Selection</h3>
+      <table>
+        <thead>
+          <tr><th>Chart</th><th>Best Use</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Line</strong></td><td>Trends over time</td></tr>
+          <tr><td><strong>Bar</strong></td><td>Category comparison</td></tr>
+          <tr><td><strong>Horizontal bar</strong></td><td>Category comparison with long labels</td></tr>
+          <tr><td><strong>Pie</strong></td><td>Proportions</td></tr>
+          <tr><td><strong>Scatter</strong></td><td>Relationships</td></tr>
+          <tr><td><strong>Histogram</strong></td><td>Frequency distribution</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 5. Quick Syntax Cheat Sheet -->
+    <section id="s5">
+      <h2>5. Quick Syntax Cheat Sheet</h2>
+      <pre><code># =========================
+# NUMPY
+# =========================
+import numpy as np
+
+a = np.array([10, 20, 30])
+np.zeros((2, 2))
+np.ones((2, 2))
+np.arange(1, 10)
+np.linspace(1, 10, 5)
+
+a.shape; a.ndim; a.size; a.dtype
+a[0]; a[1:3]
+
+np.mean(a); np.median(a); np.sum(a)
+np.max(a); np.min(a); np.sqrt(a)
+a.reshape(3, 1)
+
+# =========================
+# PANDAS
+# =========================
+import pandas as pd
+
+df = pd.DataFrame({"Name": ["John", "Alice"], "Age": [25, 30]})
+
+pd.read_csv("data.csv")
+df.to_csv("output.csv", index=False)
+
+df.head(); df.tail(); df.info(); df.describe()
+df["Name"]; df[["Name", "Age"]]; df.loc[0]; df.iloc[0]
+df[df["Age"] > 25]
+
+df.drop("Age", axis=1)
+df.isna(); df.fillna(0); df.dropna()
+df.sort_values("Age")
+df.groupby("Name")["Age"].mean()
+
+# =========================
+# MATPLOTLIB
+# =========================
+import matplotlib.pyplot as plt
+
+plt.plot([1, 2, 3], [10, 20, 30])
+plt.bar(["A", "B"], [10, 20])
+plt.barh(["A", "B"], [10, 20])
+plt.scatter([1, 2, 3], [10, 20, 30])
+plt.hist([10, 20, 20, 30, 40])
+plt.pie([40, 30, 20, 10])
+
+plt.title("My Chart")
+plt.xlabel("X Axis")
+plt.ylabel("Y Axis")
+plt.legend()
+plt.grid(True)
+plt.savefig("chart.png")
+plt.show()</code></pre>
+
+      <div class="order-banner">
+        <strong>Recommended revision order:</strong> NumPy arrays and operations &rarr; Pandas selection and cleaning &rarr; Pandas grouping and merging &rarr; Matplotlib chart types and styling.
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const btn = document.getElementById('theme-toggle');
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark');
+      btn.textContent = '☀️ Light';
+    }
+    btn.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
