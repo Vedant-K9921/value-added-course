@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 4: Graphs – DSA Viva Revision</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --muted: #57606a;
+      --border: #d0d7de;
+      --accent: #0284c7;       /* DSA Cyan-Blue */
+      --accent-dark: #0369a1;
+      --accent-soft: #e0f2fe;
+      --code-bg: #1e293b;
+      --code-text: #e2e8f0;
+      --inline-code-bg: #eff1f3;
+      --viva-bg: #fff8e6;
+      --viva-border: #d97706;
+      --tip-bg: #eef6ff;
+      --tip-border: #2563eb;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-dark: #7dd3fc;
+      --accent-soft: #162032;
+      --code-bg: #0b1120;
+      --inline-code-bg: #334155;
+      --viva-bg: #2e2412;
+      --viva-border: #fbbf24;
+      --tip-bg: #172554;
+      --tip-border: #60a5fa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+
+    #theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      z-index: 1000;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Multi-page Top Navigation */
+    .unit-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .unit-nav a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--bg);
+      transition: all 0.15s ease;
+    }
+
+    .unit-nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .unit-nav a.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    body.dark .unit-nav a.active {
+      color: #0f172a;
+    }
+
+    header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .unit-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 2rem;
+      color: var(--accent-dark);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .toc {
+      background: var(--accent-soft);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    body.dark .toc { border-color: #334155; }
+
+    .toc strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--accent-dark);
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .toc-links a {
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .toc-links a:hover { text-decoration: underline; }
+
+    section {
+      margin-bottom: 2.25rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: var(--accent-dark);
+      margin: 0 0 0.75rem;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      margin: 1.25rem 0 0.5rem;
+      color: var(--text);
+    }
+
+    .def-box {
+      background: var(--tip-bg);
+      border-left: 4px solid var(--tip-border);
+      border-radius: 0 6px 6px 0;
+      padding: 0.85rem 1.1rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .def-box strong {
+      color: var(--accent-dark);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .formula-box {
+      background: var(--accent-soft);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 0.75rem 1.1rem;
+      margin: 0.75rem 0 1rem;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    body.dark .formula-box {
+      border-color: #334155;
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: -0.6rem 0 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.2rem;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td { background-color: #fafbfc; }
+    body.dark tr:nth-child(even) td { background-color: #162032; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background-color: var(--inline-code-bg);
+      padding: 0.12em 0.38em;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    .viva-box {
+      background: var(--viva-bg);
+      border-left: 4px solid var(--viva-border);
+      border-radius: 0 6px 6px 0;
+      padding: 0.85rem 1.1rem;
+      margin-top: 1rem;
+    }
+
+    .viva-box > strong {
+      color: #92400e;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    body.dark .viva-box > strong { color: #fcd34d; }
+
+    .viva-box ol {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    .viva-box li { margin-bottom: 0.45rem; }
+    .viva-box li:last-child { margin-bottom: 0; }
+
+    .viva-q { font-weight: 600; display: block; }
+
+    /* Bottom Prev / Next Pagination */
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      gap: 1rem;
+    }
+
+    .pager a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+    }
+
+    .pager a:hover { border-color: var(--accent); }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { border: none; box-shadow: none; padding: 1rem; max-width: 100%; }
+      .toc, .unit-nav, .pager, #theme-toggle { display: none; }
+      section { page-break-inside: avoid; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem; }
+      h1 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <button id="theme-toggle" type="button">🌙 Dark</button>
+
+  <div class="container">
+    <nav class="unit-nav" aria-label="Units">
+      <a href="unit1.html">Unit 1: Linked List</a>
+      <a href="unit2.html">Unit 2: Stack &amp; Queue</a>
+      <a href="unit3.html">Unit 3: Trees</a>
+      <a href="unit4.html" class="active">Unit 4: Graphs</a>
+      <a href="unit5.html">Unit 5</a>
+    </nav>
+
+    <header>
+      <span class="unit-badge">Unit 4 of 5 • Viva Revision</span>
+      <h1>Unit 4: Graphs</h1>
+      <p class="subtitle">Definitions, representations, formulas, BFS vs DFS, and tricky viva questions.</p>
+    </header>
+
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Quick Jump</strong>
+      <div class="toc-links">
+        <a href="#s1">1. Introduction</a>
+        <a href="#s2">2. Directed &amp; Undirected</a>
+        <a href="#s3">3. Representations</a>
+        <a href="#s4">4. BFS</a>
+        <a href="#s5">5. DFS</a>
+        <a href="#s6">6. BFS vs DFS</a>
+        <a href="#s7">Must-Remember Viva Facts</a>
+      </div>
+    </nav>
+
+    <!-- 1. Introduction -->
+    <section id="s1">
+      <h2>1. Introduction to Graph</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        A Graph is a non-linear data structure consisting of a set of vertices (nodes) and edges (connections between vertices). It is represented as <code>G = (V, E)</code>, where <code>V</code> represents vertices and <code>E</code> represents edges.
+      </div>
+
+      <h3>Important Terminology</h3>
+      <ul>
+        <li><strong>Vertex:</strong> Individual node in a graph.</li>
+        <li><strong>Edge:</strong> Connection between two vertices.</li>
+        <li><strong>Degree:</strong> Number of edges connected to a vertex in an undirected graph.</li>
+        <li><strong>Path:</strong> Sequence of connected vertices.</li>
+        <li><strong>Cycle:</strong> Path that starts and ends at the same vertex.</li>
+        <li><strong>Connected Graph:</strong> Every pair of vertices has a path between them.</li>
+        <li><strong>Weighted Graph:</strong> Edges have associated weights.</li>
+        <li><strong>Adjacent Vertices:</strong> Vertices directly connected by an edge.</li>
+      </ul>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <p class="note" style="margin-top: 0;">For a graph with <em>V</em> vertices and <em>E</em> edges:</p>
+      <table>
+        <thead>
+          <tr><th>Operation</th><th>Adjacency List</th><th>Adjacency Matrix</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Add vertex</td><td><code>O(1)*</code></td><td><code>O(V²)</code></td></tr>
+          <tr><td>Add edge</td><td><code>O(1)*</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Check edge</td><td><code>O(deg(u))</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Remove edge</td><td><code>O(deg(u))</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Traverse graph</td><td><code>O(V + E)</code></td><td><code>O(V²)</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Space Complexity:</strong> Adjacency List: <code>O(V + E)</code> &bull; Adjacency Matrix: <code>O(V²)</code>. <em>*Assuming an appropriate representation and available vertex structures.</em></p>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">What is the maximum number of edges in a simple undirected graph with V vertices?</span>
+            <code>V(V − 1) / 2</code>
+          </li>
+          <li>
+            <span class="viva-q">Can a graph have multiple edges between two vertices?</span>
+            Yes, in a multigraph; a simple graph does not allow parallel edges.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 2. Directed and Undirected Graphs -->
+    <section id="s2">
+      <h2>2. Directed and Undirected Graphs</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        A <strong>Directed Graph (Digraph)</strong> is a graph in which edges have a specific direction, represented by arrows. An <strong>Undirected Graph</strong> is a graph in which edges have no direction, meaning the connection works both ways.
+      </div>
+
+      <h3>Key Comparisons</h3>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Directed</th><th>Undirected</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Edge</td><td>Ordered pair <code>(u, v)</code></td><td>Unordered pair</td></tr>
+          <tr><td>Direction</td><td>Present</td><td>Absent</td></tr>
+          <tr><td>Degree</td><td>In-degree and out-degree</td><td>Degree</td></tr>
+          <tr><td>Maximum edges (simple graph)</td><td><code>V(V − 1)</code></td><td><code>V(V − 1) / 2</code></td></tr>
+          <tr><td>Example</td><td>Instagram follow relationship</td><td>Facebook friendship</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Important Formulas</h3>
+      <div class="formula-box">
+        Directed: &sum; InDegree = &sum; OutDegree = E &nbsp;&nbsp;|&nbsp;&nbsp; Undirected: &sum; Degree = 2E
+      </div>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">What is the difference between in-degree and out-degree?</span>
+            In-degree counts incoming edges, while out-degree counts outgoing edges.
+          </li>
+          <li>
+            <span class="viva-q">What is a weighted graph?</span>
+            A graph in which each edge has an associated numerical value called weight or cost.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. Graph Representation -->
+    <section id="s3">
+      <h2>3. Graph Representation</h2>
+
+      <h3>A. Adjacency Matrix</h3>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        An Adjacency Matrix is a 2D <code>V × V</code> matrix in which each cell represents whether an edge exists between two vertices. Typically, <code>1</code> indicates an edge and <code>0</code> indicates no edge in an unweighted graph.
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Operation</th><th>Complexity</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Space</td><td><code>O(V²)</code></td></tr>
+          <tr><td>Check edge</td><td><code>O(1)</code></td></tr>
+          <tr><td>Add edge</td><td><code>O(1)</code></td></tr>
+          <tr><td>Remove edge</td><td><code>O(1)</code></td></tr>
+          <tr><td>Find all neighbors</td><td><code>O(V)</code></td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Suitable for dense graphs and easy to implement.</li>
+        <li>Uses more memory for sparse graphs.</li>
+        <li>For an undirected graph, the matrix is symmetric.</li>
+      </ul>
+
+      <h3>B. Adjacency List</h3>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        An Adjacency List represents a graph using a collection of lists, where each vertex stores a list of its adjacent vertices. It is memory-efficient for sparse graphs because it stores only existing edges.
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Operation</th><th>Complexity</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Space</td><td><code>O(V + E)</code></td></tr>
+          <tr><td>Check edge</td><td><code>O(deg(u))</code></td></tr>
+          <tr><td>Add edge</td><td><code>O(1)*</code></td></tr>
+          <tr><td>Remove edge</td><td><code>O(deg(u))</code></td></tr>
+          <tr><td>Find all neighbors</td><td><code>O(deg(u))</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><em>*Assuming an appropriate list insertion operation.</em></p>
+
+      <h3>Key Comparison: Adjacency Matrix vs Adjacency List</h3>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Matrix</th><th>List</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Space</td><td><code>O(V²)</code></td><td><code>O(V + E)</code></td></tr>
+          <tr><td>Edge lookup</td><td><code>O(1)</code></td><td><code>O(deg(u))</code></td></tr>
+          <tr><td>Neighbor traversal</td><td><code>O(V)</code></td><td><code>O(deg(u))</code></td></tr>
+          <tr><td>Best suited for</td><td>Dense graphs</td><td>Sparse graphs</td></tr>
+          <tr><td>Implementation</td><td>Simple</td><td>More flexible</td></tr>
+        </tbody>
+      </table>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">Why is an adjacency matrix symmetric for an undirected graph?</span>
+            Because an edge from vertex A to B also represents an edge from B to A.
+          </li>
+          <li>
+            <span class="viva-q">Which representation is better for a sparse graph?</span>
+            Adjacency List, because it stores only existing edges and uses <code>O(V + E)</code> memory.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. BFS -->
+    <section id="s4">
+      <h2>4. BFS (Breadth-First Search)</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        Breadth-First Search is a graph traversal algorithm that explores vertices level by level, visiting all immediate neighbors before moving to the next level. It uses a <strong>Queue</strong> data structure to maintain the traversal order.
+      </div>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <table>
+        <thead>
+          <tr><th>Representation</th><th>Best</th><th>Average</th><th>Worst</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Adjacency List</td><td><code>O(V + E)</code></td><td><code>O(V + E)</code></td><td><code>O(V + E)</code></td></tr>
+          <tr><td>Adjacency Matrix</td><td><code>O(V²)</code></td><td><code>O(V²)</code></td><td><code>O(V²)</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Auxiliary Space Complexity:</strong> <code>O(V)</code> for the visited array and queue.</p>
+
+      <h3>Important Points &amp; Applications</h3>
+      <ul>
+        <li>Uses FIFO Queue and visits nodes level by level.</li>
+        <li>Finds shortest paths in an unweighted graph (in terms of number of edges).</li>
+        <li>Mark vertices as visited to avoid repeated processing; restart from each unvisited vertex for disconnected graphs.</li>
+        <li><strong>Applications:</strong> Shortest path in unweighted graphs, social network connections, level-order tree traversal, network broadcasting.</li>
+      </ul>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">Why does BFS use a queue instead of a stack?</span>
+            Because FIFO processing ensures vertices are explored in increasing distance from the starting vertex.
+          </li>
+          <li>
+            <span class="viva-q">Does BFS always find the shortest path?</span>
+            It finds a shortest path in an unweighted graph, but not necessarily in a weighted graph.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. DFS -->
+    <section id="s5">
+      <h2>5. DFS (Depth-First Search)</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        Depth-First Search is a graph traversal algorithm that explores as far as possible along one branch before backtracking. It uses a <strong>Stack</strong> or recursion to maintain the traversal process.
+      </div>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <table>
+        <thead>
+          <tr><th>Representation</th><th>Best</th><th>Average</th><th>Worst</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Adjacency List</td><td><code>O(V + E)</code></td><td><code>O(V + E)</code></td><td><code>O(V + E)</code></td></tr>
+          <tr><td>Adjacency Matrix</td><td><code>O(V²)</code></td><td><code>O(V²)</code></td><td><code>O(V²)</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Auxiliary Space Complexity:</strong> <code>O(V)</code>, including the visited array and recursion/explicit stack.</p>
+
+      <h3>Important Points &amp; Applications</h3>
+      <ul>
+        <li>Uses LIFO Stack or recursion; explores deeply before backtracking.</li>
+        <li>Can be implemented recursively or iteratively; restart from each unvisited vertex for disconnected graphs.</li>
+        <li><strong>Applications:</strong> Cycle detection, topological sorting (for DAGs), finding connected components, maze solving, path finding.</li>
+      </ul>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">What is backtracking in DFS?</span>
+            It means returning to the previous vertex when no unvisited adjacent vertex remains.
+          </li>
+          <li>
+            <span class="viva-q">Can DFS find the shortest path?</span>
+            DFS does not guarantee the shortest path; BFS is preferred for shortest paths in unweighted graphs.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. BFS vs DFS -->
+    <section id="s6">
+      <h2>6. BFS vs DFS – Most Important Comparison</h2>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>BFS</th><th>DFS</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Full form</td><td>Breadth-First Search</td><td>Depth-First Search</td></tr>
+          <tr><td>Data structure</td><td>Queue</td><td>Stack</td></tr>
+          <tr><td>Strategy</td><td>Level by level</td><td>Depth first</td></tr>
+          <tr><td>Shortest path</td><td>Yes, unweighted graphs</td><td>Not guaranteed</td></tr>
+          <tr><td>Backtracking</td><td>No explicit backtracking</td><td>Yes</td></tr>
+          <tr><td>Memory</td><td>Can be high for wide graphs</td><td>Can be high for deep graphs</td></tr>
+          <tr><td>Applications</td><td>Shortest paths, levels</td><td>Cycle detection, topological sort</td></tr>
+          <tr><td>Complexity (list)</td><td><code>O(V + E)</code></td><td><code>O(V + E)</code></td></tr>
+        </tbody>
+      </table>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">Can BFS and DFS produce different traversal orders on the same graph?</span>
+            Yes, because they follow different traversal strategies and neighbor ordering can also affect the result.
+          </li>
+          <li>
+            <span class="viva-q">Which algorithm is better for finding connected components?</span>
+            Both BFS and DFS can find connected components in <code>O(V + E)</code> using adjacency lists.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Must-Remember Viva Facts -->
+    <section id="s7">
+      <h2>Final Unit 4: Must-Remember Viva Facts</h2>
+      <table>
+        <thead>
+          <tr><th>Question</th><th>Answer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Graph notation?</td><td><code>G = (V, E)</code></td></tr>
+          <tr><td>What is V?</td><td>Number of vertices</td></tr>
+          <tr><td>What is E?</td><td>Number of edges</td></tr>
+          <tr><td>Maximum edges in simple undirected graph?</td><td><code>V(V − 1) / 2</code></td></tr>
+          <tr><td>Maximum edges in simple directed graph without self-loops?</td><td><code>V(V − 1)</code></td></tr>
+          <tr><td>Sum of degrees in undirected graph?</td><td><code>2E</code></td></tr>
+          <tr><td>Sum of in-degrees in directed graph?</td><td><code>E</code></td></tr>
+          <tr><td>Sum of out-degrees in directed graph?</td><td><code>E</code></td></tr>
+          <tr><td>Best representation for sparse graphs?</td><td>Adjacency List</td></tr>
+          <tr><td>Best representation for dense graphs?</td><td>Adjacency Matrix</td></tr>
+          <tr><td>BFS uses?</td><td>Queue</td></tr>
+          <tr><td>DFS uses?</td><td>Stack or recursion</td></tr>
+          <tr><td>BFS shortest path?</td><td>Unweighted graphs</td></tr>
+          <tr><td>DFS backtracking?</td><td>Yes</td></tr>
+          <tr><td>BFS complexity using adjacency list?</td><td><code>O(V + E)</code></td></tr>
+          <tr><td>DFS complexity using adjacency list?</td><td><code>O(V + E)</code></td></tr>
+          <tr><td>Matrix space complexity?</td><td><code>O(V²)</code></td></tr>
+          <tr><td>List space complexity?</td><td><code>O(V + E)</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="pager">
+      <a href="unit3.html">← Previous: Unit 3</a>
+      <a href="unit5.html">Next: Unit 5 →</a>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('theme-toggle');
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark');
+      btn.textContent = '☀️ Light';
+    }
+    btn.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
