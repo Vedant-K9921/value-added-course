@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 5: Searching &amp; Sorting – DSA Viva Revision</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --muted: #57606a;
+      --border: #d0d7de;
+      --accent: #0284c7;       /* DSA Cyan-Blue */
+      --accent-dark: #0369a1;
+      --accent-soft: #e0f2fe;
+      --code-bg: #1e293b;
+      --code-text: #e2e8f0;
+      --inline-code-bg: #eff1f3;
+      --viva-bg: #fff8e6;
+      --viva-border: #d97706;
+      --tip-bg: #eef6ff;
+      --tip-border: #2563eb;
+      --done-bg: #ecfdf5;
+      --done-border: #059669;
+      --done-text: #065f46;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-dark: #7dd3fc;
+      --accent-soft: #162032;
+      --code-bg: #0b1120;
+      --inline-code-bg: #334155;
+      --viva-bg: #2e2412;
+      --viva-border: #fbbf24;
+      --tip-bg: #172554;
+      --tip-border: #60a5fa;
+      --done-bg: #064e3b;
+      --done-border: #34d399;
+      --done-text: #a7f3d0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+
+    #theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      z-index: 1000;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Multi-page Top Navigation */
+    .unit-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .unit-nav a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--bg);
+      transition: all 0.15s ease;
+    }
+
+    .unit-nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .unit-nav a.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    body.dark .unit-nav a.active {
+      color: #0f172a;
+    }
+
+    header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .unit-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 2rem;
+      color: var(--accent-dark);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .toc {
+      background: var(--accent-soft);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    body.dark .toc { border-color: #334155; }
+
+    .toc strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--accent-dark);
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .toc-links a {
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .toc-links a:hover { text-decoration: underline; }
+
+    section {
+      margin-bottom: 2.25rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: var(--accent-dark);
+      margin: 0 0 0.75rem;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      margin: 1.25rem 0 0.5rem;
+      color: var(--text);
+    }
+
+    .def-box {
+      background: var(--tip-bg);
+      border-left: 4px solid var(--tip-border);
+      border-radius: 0 6px 6px 0;
+      padding: 0.85rem 1.1rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .def-box strong {
+      color: var(--accent-dark);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .formula-box {
+      background: var(--accent-soft);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 0.75rem 1.1rem;
+      margin: 0.75rem 0 1rem;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    body.dark .formula-box { border-color: #334155; }
+
+    .note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: -0.6rem 0 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.2rem;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td { background-color: #fafbfc; }
+    body.dark tr:nth-child(even) td { background-color: #162032; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background-color: var(--inline-code-bg);
+      padding: 0.12em 0.38em;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    .viva-box {
+      background: var(--viva-bg);
+      border-left: 4px solid var(--viva-border);
+      border-radius: 0 6px 6px 0;
+      padding: 0.85rem 1.1rem;
+      margin-top: 1rem;
+    }
+
+    .viva-box > strong {
+      color: #92400e;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    body.dark .viva-box > strong { color: #fcd34d; }
+
+    .viva-box ol {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    .viva-box li { margin-bottom: 0.45rem; }
+    .viva-box li:last-child { margin-bottom: 0; }
+
+    .viva-q { font-weight: 600; display: block; }
+
+    .done-banner {
+      background: var(--done-bg);
+      border: 1px solid var(--done-border);
+      color: var(--done-text);
+      border-radius: 8px;
+      padding: 0.85rem 1.1rem;
+      text-align: center;
+      font-weight: 700;
+      margin-top: 1.5rem;
+    }
+
+    /* Bottom Prev / Next Pagination */
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      gap: 1rem;
+    }
+
+    .pager a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+    }
+
+    .pager a:hover { border-color: var(--accent); }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { border: none; box-shadow: none; padding: 1rem; max-width: 100%; }
+      .toc, .unit-nav, .pager, #theme-toggle { display: none; }
+      section { page-break-inside: avoid; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 1.25rem; }
+      h1 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <button id="theme-toggle" type="button">🌙 Dark</button>
+
+  <div class="container">
+    <nav class="unit-nav" aria-label="Units">
+      <a href="unit1.html">Unit 1: Linked List</a>
+      <a href="unit2.html">Unit 2: Stack &amp; Queue</a>
+      <a href="unit3.html">Unit 3: Trees</a>
+      <a href="unit4.html">Unit 4: Graphs</a>
+      <a href="unit5.html" class="active">Unit 5: Searching &amp; Sorting</a>
+    </nav>
+
+    <header>
+      <span class="unit-badge">Unit 5 of 5 • Final Unit</span>
+      <h1>Unit 5: Searching &amp; Sorting</h1>
+      <p class="subtitle">Definitions, complexities, comparisons, stability, and tricky viva questions.</p>
+    </header>
+
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Quick Jump</strong>
+      <div class="toc-links">
+        <a href="#s1">1. Linear Search</a>
+        <a href="#s2">2. Binary Search</a>
+        <a href="#s3">3. Merge Sort</a>
+        <a href="#s4">4. Quick Sort</a>
+        <a href="#s5">5. Bubble Sort</a>
+        <a href="#s6">6. All-in-One Table</a>
+        <a href="#s7">Must-Remember Viva Facts</a>
+      </div>
+    </nav>
+
+    <!-- 1. Linear Search -->
+    <section id="s1">
+      <h2>1. Linear Search</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        Linear Search is a searching algorithm that checks each element of an array sequentially until the required element is found or the array ends. It works on both sorted and unsorted arrays.
+      </div>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <table>
+        <thead>
+          <tr><th>Case</th><th>Complexity</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Best</td><td><code>O(1)</code></td></tr>
+          <tr><td>Average</td><td><code>O(n)</code></td></tr>
+          <tr><td>Worst</td><td><code>O(n)</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Space Complexity:</strong> <code>O(1)</code>.</p>
+
+      <h3>Key Points</h3>
+      <ul>
+        <li>Does not require sorted data.</li>
+        <li>Simple to implement.</li>
+        <li>Suitable for small datasets.</li>
+        <li>Works with arrays and linked lists.</li>
+      </ul>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">Can linear search work on an unsorted array?</span>
+            Yes, because it checks elements sequentially without requiring any particular order.
+          </li>
+          <li>
+            <span class="viva-q">What is the best case of linear search?</span>
+            <code>O(1)</code>, when the required element is found at the first position.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 2. Binary Search -->
+    <section id="s2">
+      <h2>2. Binary Search</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        Binary Search is an efficient searching algorithm that repeatedly divides a sorted search space into two halves. It compares the target with the middle element and eliminates the half that cannot contain the target.
+      </div>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <table>
+        <thead>
+          <tr><th>Case</th><th>Iterative</th><th>Recursive</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Best</td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Average</td><td><code>O(log n)</code></td><td><code>O(log n)</code></td></tr>
+          <tr><td>Worst</td><td><code>O(log n)</code></td><td><code>O(log n)</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Space Complexity:</strong> Iterative: <code>O(1)</code> &bull; Recursive: <code>O(log n)</code> auxiliary stack space.</p>
+
+      <h3>Important Formula</h3>
+      <div class="formula-box">mid = low + (high − low) / 2</div>
+
+      <h3>Key Points</h3>
+      <ul>
+        <li>Requires sorted data and uses divide and conquer.</li>
+        <li>Much faster than linear search for large sorted arrays.</li>
+        <li>Each iteration eliminates approximately half the search space.</li>
+      </ul>
+
+      <h3>Key Comparison: Linear vs Binary Search</h3>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Linear Search</th><th>Binary Search</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Data requirement</td><td>Sorted or unsorted</td><td>Sorted</td></tr>
+          <tr><td>Best case</td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Average case</td><td><code>O(n)</code></td><td><code>O(log n)</code></td></tr>
+          <tr><td>Worst case</td><td><code>O(n)</code></td><td><code>O(log n)</code></td></tr>
+          <tr><td>Implementation</td><td>Simple</td><td>Slightly complex</td></tr>
+          <tr><td>Linked list suitability</td><td>Good</td><td>Poor</td></tr>
+        </tbody>
+      </table>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">Why does binary search require sorted data?</span>
+            Because it decides which half to discard based on the ordering of elements.
+          </li>
+          <li>
+            <span class="viva-q">Can binary search be efficiently implemented on a linked list?</span>
+            No, because linked lists do not support <code>O(1)</code> random access to the middle element.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. Merge Sort -->
+    <section id="s3">
+      <h2>3. Merge Sort</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        Merge Sort is a divide-and-conquer sorting algorithm that recursively divides an array into smaller halves, sorts them, and merges the sorted halves into one sorted array. It guarantees <code>O(n log n)</code> time complexity in all cases.
+      </div>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <table>
+        <thead>
+          <tr><th>Case</th><th>Complexity</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Best</td><td><code>O(n log n)</code></td></tr>
+          <tr><td>Average</td><td><code>O(n log n)</code></td></tr>
+          <tr><td>Worst</td><td><code>O(n log n)</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Space Complexity:</strong> <code>O(n)</code> auxiliary space for a typical array implementation.</p>
+
+      <h3>Key Points</h3>
+      <ul>
+        <li>Follows Divide and Conquer.</li>
+        <li>Stable sorting algorithm.</li>
+        <li>Usually not in-place for arrays.</li>
+        <li>Performs well on large datasets; particularly useful for linked-list sorting and external sorting.</li>
+      </ul>
+
+      <h3>Key Comparison: Merge Sort vs Quick Sort</h3>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Merge Sort</th><th>Quick Sort</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Best case</td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td></tr>
+          <tr><td>Average case</td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td></tr>
+          <tr><td>Worst case</td><td><code>O(n log n)</code></td><td><code>O(n²)</code></td></tr>
+          <tr><td>Space</td><td><code>O(n)</code></td><td><code>O(log n)</code> average stack</td></tr>
+          <tr><td>Stability</td><td>Stable</td><td>Usually unstable</td></tr>
+          <tr><td>Strategy</td><td>Divide and merge</td><td>Partition around pivot</td></tr>
+        </tbody>
+      </table>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">Why is Merge Sort stable?</span>
+            Because equal elements can retain their original relative order during merging when ties are handled consistently.
+          </li>
+          <li>
+            <span class="viva-q">Why is Merge Sort preferred for linked lists?</span>
+            Because merging linked lists can be performed efficiently by rearranging pointers without requiring contiguous memory.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Quick Sort -->
+    <section id="s4">
+      <h2>4. Quick Sort</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        Quick Sort is a divide-and-conquer sorting algorithm that selects a pivot element and partitions the array into elements smaller and larger than the pivot. It then recursively sorts the partitions.
+      </div>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <table>
+        <thead>
+          <tr><th>Case</th><th>Complexity</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Best</td><td><code>O(n log n)</code></td></tr>
+          <tr><td>Average</td><td><code>O(n log n)</code></td></tr>
+          <tr><td>Worst</td><td><code>O(n²)</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Space Complexity:</strong> Average recursion stack: <code>O(log n)</code> &bull; Worst recursion stack: <code>O(n)</code>.</p>
+
+      <h3>Key Points &amp; Pivot Selection Methods</h3>
+      <ul>
+        <li>Uses a pivot element and partitioning; usually in-place and fast in practice.</li>
+        <li>Poor pivot selection can cause worst-case performance.</li>
+        <li><strong>Pivot selection methods:</strong> First element, Last element, Middle element, Random element, Median-of-three.</li>
+      </ul>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">When does Quick Sort have O(n²) complexity?</span>
+            When partitioning repeatedly produces highly unbalanced partitions, such as one empty partition and one containing nearly all elements.
+          </li>
+          <li>
+            <span class="viva-q">Is Quick Sort stable?</span>
+            Standard in-place Quick Sort is generally unstable because partitioning can change the relative order of equal elements.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Bubble Sort -->
+    <section id="s5">
+      <h2>5. Bubble Sort</h2>
+      <div class="def-box">
+        <strong>Viva Definition</strong>
+        Bubble Sort is a simple comparison-based sorting algorithm that repeatedly compares adjacent elements and swaps them if they are in the wrong order. After each pass, the largest unsorted element moves to its correct position at the end.
+      </div>
+
+      <h3>Time &amp; Space Complexity</h3>
+      <table>
+        <thead>
+          <tr><th>Case</th><th>Complexity</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Best</td><td><code>O(n)*</code></td></tr>
+          <tr><td>Average</td><td><code>O(n²)</code></td></tr>
+          <tr><td>Worst</td><td><code>O(n²)</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Space Complexity:</strong> <code>O(1)</code>. <em>*Best case is <code>O(n)</code> when an optimized implementation uses a swap flag to detect an already sorted array; without it, it remains <code>O(n²)</code>.</em></p>
+
+      <h3>Key Comparison: Bubble Sort vs Merge Sort</h3>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Bubble Sort</th><th>Merge Sort</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Best case</td><td><code>O(n)</code> optimized</td><td><code>O(n log n)</code></td></tr>
+          <tr><td>Average case</td><td><code>O(n²)</code></td><td><code>O(n log n)</code></td></tr>
+          <tr><td>Worst case</td><td><code>O(n²)</code></td><td><code>O(n log n)</code></td></tr>
+          <tr><td>Space</td><td><code>O(1)</code></td><td><code>O(n)</code></td></tr>
+          <tr><td>Stable</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Technique</td><td>Adjacent swapping</td><td>Divide and conquer</td></tr>
+        </tbody>
+      </table>
+
+      <div class="viva-box">
+        <strong>Tricky Viva Questions</strong>
+        <ol>
+          <li>
+            <span class="viva-q">Why is it called Bubble Sort?</span>
+            Because larger elements gradually move or bubble toward the end of the array after successive passes.
+          </li>
+          <li>
+            <span class="viva-q">Is Bubble Sort stable?</span>
+            Yes, provided equal elements are not swapped unnecessarily.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. Comparison Table -->
+    <section id="s6">
+      <h2>6. All Searching &amp; Sorting Algorithms: Comparison Table</h2>
+      <table>
+        <thead>
+          <tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Linear Search</strong></td><td><code>O(1)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td><strong>Binary Search</strong></td><td><code>O(1)</code></td><td><code>O(log n)</code></td><td><code>O(log n)</code></td><td><code>O(1)*</code></td></tr>
+          <tr><td><strong>Merge Sort</strong></td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td><td><code>O(n)</code></td></tr>
+          <tr><td><strong>Quick Sort</strong></td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td><td><code>O(n²)</code></td><td><code>O(log n)*</code></td></tr>
+          <tr><td><strong>Bubble Sort</strong></td><td><code>O(n)*</code></td><td><code>O(n²)</code></td><td><code>O(n²)</code></td><td><code>O(1)</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><em>*Binary Search space assumes iterative implementation. Quick Sort space assumes average recursion depth. Bubble Sort best case assumes an optimized implementation.</em></p>
+
+      <h3>Important Sorting Comparisons</h3>
+      <table>
+        <thead>
+          <tr><th>Question</th><th>Answer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Which sorting algorithm is stable?</td><td>Merge Sort and Bubble Sort</td></tr>
+          <tr><td>Which is generally unstable?</td><td>Quick Sort</td></tr>
+          <tr><td>Which uses divide and conquer?</td><td>Merge Sort and Quick Sort</td></tr>
+          <tr><td>Which is in-place?</td><td>Quick Sort and Bubble Sort</td></tr>
+          <tr><td>Which guarantees <code>O(n log n)</code> worst case?</td><td>Merge Sort</td></tr>
+          <tr><td>Which has <code>O(n²)</code> worst case?</td><td>Quick Sort and Bubble Sort</td></tr>
+          <tr><td>Which is best for nearly sorted small arrays?</td><td>Optimized Bubble Sort can be efficient</td></tr>
+          <tr><td>Which is suitable for external sorting?</td><td>Merge Sort</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 7. Must-Remember Viva Facts -->
+    <section id="s7">
+      <h2>Final Unit 5: Must-Remember Viva Facts</h2>
+      <table>
+        <thead>
+          <tr><th>Question</th><th>Answer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Linear search works on?</td><td>Sorted and unsorted data</td></tr>
+          <tr><td>Binary search requires?</td><td>Sorted data</td></tr>
+          <tr><td>Binary search technique?</td><td>Divide and conquer</td></tr>
+          <tr><td>Merge Sort technique?</td><td>Divide and conquer</td></tr>
+          <tr><td>Quick Sort technique?</td><td>Divide and conquer</td></tr>
+          <tr><td>Bubble Sort technique?</td><td>Comparison and swapping</td></tr>
+          <tr><td>Merge Sort worst case?</td><td><code>O(n log n)</code></td></tr>
+          <tr><td>Quick Sort worst case?</td><td><code>O(n²)</code></td></tr>
+          <tr><td>Bubble Sort worst case?</td><td><code>O(n²)</code></td></tr>
+          <tr><td>Stable algorithms in syllabus?</td><td>Merge Sort and Bubble Sort</td></tr>
+          <tr><td>In-place algorithms in syllabus?</td><td>Quick Sort and Bubble Sort</td></tr>
+          <tr><td>Quick Sort uses?</td><td>Pivot and partition</td></tr>
+          <tr><td>Merge Sort uses?</td><td>Divide, sort and merge</td></tr>
+          <tr><td>Bubble Sort compares?</td><td>Adjacent elements</td></tr>
+          <tr><td>Binary Search middle index?</td><td><code>low + (high − low) / 2</code></td></tr>
+        </tbody>
+      </table>
+
+      <div class="done-banner">All 5 Units Completed!</div>
+    </section>
+
+    <div class="pager">
+      <a href="unit4.html">← Previous: Unit 4</a>
+      <a href="unit1.html">Back to Unit 1 ↺</a>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('theme-toggle');
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark');
+      btn.textContent = '☀️ Light';
+    }
+    btn.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
